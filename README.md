@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moura Construction Group
 
-## Getting Started
+Site institucional em inglês (en-US) para geração de orçamentos de crown molding e acabamentos internos no sudoeste da Flórida.
 
-First, run the development server:
+## Configuração
+
+Todos os dados da empresa, contatos, cidades, redes, fotos e projetos ficam em `lib/site.ts`. Header, rodapé, páginas, botões e dados estruturados leem esse arquivo.
+
+Antes de publicar:
+
+1. Defina `NEXT_PUBLIC_SITE_URL` com o domínio público em HTTPS.
+2. Ligue `NEXT_PUBLIC_ALLOW_INDEXING=true` somente na produção. Prévia e localhost permanecem fora do índice.
+3. Coloque a logo oficial e as fotos aprovadas conforme os campos comentados em `lib/site.ts`.
+
+O modelo das variáveis está em `.env.example`. A revisão de rastreamento para buscadores e ChatGPT Search está em `docs/search-discovery.md`.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
