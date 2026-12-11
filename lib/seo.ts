@@ -10,10 +10,10 @@ import {
 } from "@/lib/site";
 
 export const homeTitle =
-  "Crown Molding & Finish Carpentry in Southwest Florida | Moura Construction Group";
+  "Crown Molding Specialists | Custom Finish Carpentry & Painting in Southwest Florida";
 
 export const homeDescription =
-  "Moura Construction Group installs crown molding, interior doors, baseboards, trim, and custom accent walls for homes in Southwest Florida. Text or call to request an estimate.";
+  "Crown molding specialists in Southwest Florida. Moura Construction Group also installs finish carpentry, tongue-and-groove and shiplap ceilings, wood beams, fireplaces, and window finishes, and paints interiors and exteriors. Text or call for a crown molding estimate.";
 
 type PageMetaInput = {
   title: string;

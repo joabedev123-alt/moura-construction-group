@@ -483,8 +483,11 @@ a {
 
 .mobile-sub a {
   min-height: 44px;
+  padding-block: 8px;
   color: var(--muted);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  white-space: normal;
 }
 
 .mobile-bar {
@@ -536,8 +539,26 @@ a {
   padding-block: 36px 28px;
 }
 
+.hero-kicker {
+  margin: 0;
+  max-width: 28em;
+  color: var(--orange);
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: clamp(1rem, 0.85rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
 .hero-copy h1 {
   margin: 8px 0 18px;
+}
+
+.hero-copy .btn {
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .hero-art {
@@ -681,13 +702,22 @@ a {
   overflow: hidden;
 }
 
-.card-photo {
+.card-photo-frame {
   width: calc(100% + 48px);
+  margin: 0 -24px 16px;
+}
+
+.card-photo {
+  width: 100%;
   max-width: none;
   height: auto;
   aspect-ratio: 4 / 3;
-  margin: 0 -24px 16px;
+  margin: 0;
   object-fit: cover;
+}
+
+.feature-photo-frame {
+  width: 100%;
 }
 
 .feature-copy {
@@ -735,6 +765,14 @@ a {
 
 .feature-service .text-link .icon {
   color: var(--orange);
+}
+
+.feature-service .eyebrow {
+  color: var(--orange);
+}
+
+.paint-feature {
+  margin-top: 48px;
 }
 
 .section-light .nearby h2 {
@@ -887,6 +925,94 @@ a {
   height: auto;
 }
 
+.motion-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.motion-zoom img {
+  animation: motion-zoom 16s ease-in-out infinite;
+}
+
+.motion-float img {
+  animation: motion-float 14s ease-in-out infinite;
+}
+
+.motion-pan img {
+  animation: motion-pan 18s ease-in-out infinite;
+}
+
+.motion-glow img {
+  animation: motion-glow 11s ease-in-out infinite;
+}
+
+.motion-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -30% 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 60%
+  );
+  animation: motion-sheen 8.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes motion-zoom {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes motion-float {
+  0%,
+  100% {
+    transform: scale(1.08) translateY(1.5%);
+  }
+  50% {
+    transform: scale(1.08) translateY(-1.5%);
+  }
+}
+
+@keyframes motion-pan {
+  0%,
+  100% {
+    transform: scale(1.12) translateX(2.5%);
+  }
+  50% {
+    transform: scale(1.12) translateX(-2.5%);
+  }
+}
+
+@keyframes motion-glow {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.08) saturate(1.06);
+    transform: scale(1.035);
+  }
+}
+
+@keyframes motion-sheen {
+  0%,
+  18% {
+    transform: translateX(-80%);
+  }
+  82%,
+  100% {
+    transform: translateX(80%);
+  }
+}
+
 .media-frame figcaption {
   padding: 12px 14px 14px;
   color: var(--muted);
@@ -947,10 +1073,14 @@ a {
   cursor: pointer;
 }
 
-.project-open img {
+.project-open img,
+.project-thumb {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 .project-copy {
@@ -1148,8 +1278,9 @@ a {
   }
 
   .hero-media {
-    aspect-ratio: 16 / 9;
-    max-height: 30svh;
+    width: 100%;
+    height: min(30svh, 56.25vw);
+    aspect-ratio: auto;
   }
 
   .hero-panel {
@@ -1166,6 +1297,16 @@ a {
 
   .cta-pair {
     margin-top: 18px;
+  }
+
+  .hero-copy .cta-pair {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-copy .cta-pair .btn {
+    width: 100%;
+    flex: 1 1 auto;
   }
 
   .logo-lockup {
@@ -1210,7 +1351,7 @@ a {
   }
 
   .related-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .feature-service {
@@ -1227,6 +1368,13 @@ a {
     align-items: center;
   }
 
+  .feature-service.paint-feature {
+    grid-template-columns: minmax(0, 40rem);
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
   .feature-copy {
     align-items: flex-start;
   }
@@ -1234,6 +1382,18 @@ a {
   .cta-pair .btn {
     flex: 0 0 auto;
     min-width: 168px;
+  }
+
+  .hero-copy .cta-pair {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-copy .cta-pair .btn {
+    flex: 1 1 220px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .hero-panel {
@@ -1326,7 +1486,7 @@ a {
     top: 100%;
     left: 0;
     z-index: 5;
-    min-width: 240px;
+    min-width: 280px;
     padding-top: 8px;
   }
 

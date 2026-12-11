@@ -64,7 +64,7 @@ export default function ContactPage() {
           <div className="estimate-panel panel-offset">
             <h2>What to Include in Your Message</h2>
             <ul className="checklist">
-              <li>The service you want: crown molding, interior doors, baseboards and trim, or a custom accent wall</li>
+              <li>The service you want, such as crown molding, painting, ceilings, beams, or another finish</li>
               <li>Your city</li>
               <li>The rooms, or how many doors or walls</li>
               <li>Photos of the space</li>

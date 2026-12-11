@@ -5,7 +5,7 @@ import { cities, site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Finish Carpentry Service Areas in Southwest Florida | Moura Construction Group",
   description:
-    "Finish carpentry across Southwest Florida: Fort Myers, North Fort Myers, Cape Coral, Naples, Bonita Springs, Sanibel, Captiva, and Lehigh Acres.",
+    "Finish carpentry and painting across Southwest Florida, including Fort Myers, Cape Coral, Naples, Punta Gorda, Port Charlotte, and Estero. These are service areas, not office addresses.",
   path: "/service-areas",
 });
 
@@ -18,9 +18,9 @@ export default function ServiceAreasPage() {
         <div className="wrap">
           <h1>Finish Carpentry Across Southwest Florida</h1>
           <p className="lede">
-            Moura Construction Group installs crown molding, interior doors, baseboards, trim, and
-            custom accent walls for homes in these cities. This is the area we serve. It is not a
-            list of office addresses.
+            Moura Construction Group installs crown molding and the rest of the finish carpentry,
+            plus interior and exterior painting, for homes in these cities. This is the area we
+            serve. It is not a list of office addresses.
           </p>
         </div>
       </section>

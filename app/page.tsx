@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CornicePanel, HeroArt } from "@/components/HeroArt";
 import { CtaPair } from "@/components/CtaPair";
 import { Icon } from "@/components/Icon";
+import { motionClass } from "@/components/image-motion";
 import { MediaFrame } from "@/components/MediaFrame";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/seo";
 import {
@@ -28,17 +29,20 @@ export default function HomePage() {
       ? site.media.crownDetail
       : null;
   const featured = featuredProjects();
-  const otherServices = services.filter((service) => service.homeCard);
+  const otherServices = services.filter(
+    (service) => service.homeCard && service.id !== "painting",
+  );
+  const painting = services.find((service) => service.id === "painting");
 
   const heroCopy = (
     <div className="hero-copy">
-      <p className="eyebrow">Finish carpentry · Southwest Florida</p>
-      <h1>Crown Molding Installation in Southwest Florida</h1>
+      <p className="hero-kicker">Custom Finish Carpentry &amp; Painting in Southwest Florida</p>
+      <h1>Crown Molding Specialists</h1>
       <p className="lede">
-        Moura Construction Group installs crown molding, interior doors, baseboards, trim, and
-        custom accent walls throughout Southwest Florida.
+        Crown molding is the specialty. The same crew also handles finish carpentry, painting, and
+        remodeling projects across Southwest Florida.
       </p>
-      <CtaPair />
+      <CtaPair primaryLabel="Get a Crown Molding Estimate" />
       <Link className="text-link" href="/services/crown-molding">
         Explore Crown Molding
         <Icon name="arrow-right" />
@@ -105,18 +109,33 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <h2>Finish Carpentry for Your Home</h2>
+            <p>
+              Crown molding stays the lead service. Around it: doors, trim, accent walls,
+              tongue-and-groove and shiplap ceilings, custom wood beams, custom fireplaces, and
+              window finishes. Remodeling projects are welcome when that finish work is part of a
+              larger update.
+            </p>
           </div>
           <div className="card-grid">
             {otherServices.map((service) => (
-              <article key={service.id} className="service-card service-card-photo">
-                <Image
-                  className="card-photo"
-                  src={service.cardImage.src}
-                  alt={service.cardImage.alt}
-                  width={service.cardImage.width}
-                  height={service.cardImage.height}
-                  sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
-                />
+              <article
+                key={service.id}
+                className={service.cardImage ? "service-card service-card-photo" : "service-card"}
+              >
+                {service.cardImage ? (
+                  <div
+                    className={`card-photo-frame motion-stage ${motionClass(service.cardImage.src)}`}
+                  >
+                    <Image
+                      className="card-photo"
+                      src={service.cardImage.src}
+                      alt={service.cardImage.alt}
+                      width={service.cardImage.width}
+                      height={service.cardImage.height}
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
+                    />
+                  </div>
+                ) : null}
                 <div className="icon-box">
                   <Icon name={service.icon} />
                 </div>
@@ -132,6 +151,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {painting ? (
+        <section className="section section-light">
+          <div className="wrap">
+            <article className="feature-service paint-feature">
+              <div className="icon-box">
+                <Icon name={painting.icon} />
+              </div>
+              <p className="eyebrow">Available on its own</p>
+              <h2>Interior &amp; Exterior Painting</h2>
+              <p>
+                Walls, ceilings, doors, trim, and cabinets, inside or outside. Painting can be
+                hired by itself, with no carpentry attached.
+              </p>
+              <Link className="text-link" href={painting.href}>
+                {painting.linkLabel}
+                <Icon name="arrow-right" />
+              </Link>
+            </article>
+          </div>
+        </section>
+      ) : null}
+
       <section className="section section-light">
         <div className="wrap">
           <div className="section-head">
@@ -144,6 +185,7 @@ export default function HomePage() {
                   <li key={project.id}>
                     <article className="project-card">
                       <Image
+                        className="project-thumb"
                         src={project.image}
                         alt={project.alt}
                         width={project.width}
@@ -187,7 +229,9 @@ export default function HomePage() {
               <span>Service area</span>
             </p>
             <h2>Serving Southwest Florida</h2>
-            <p className="lede">We install finish carpentry in these Southwest Florida cities.</p>
+            <p className="lede">
+              We install finish carpentry and painting in these Southwest Florida cities.
+            </p>
           </div>
           <ul className="city-grid">
             {cities.map((city) => (

@@ -102,7 +102,7 @@ export const site = {
   emailHref: "mailto:mouraconstructiongroup@outlook.com",
   locale: "en-US",
   description:
-    "Moura Construction Group specializes in finish carpentry for homes in Southwest Florida. From crown molding and interior doors to baseboards, trim, and custom accent walls, we focus on the details that bring a room together.",
+    "Moura Construction Group is a finish carpentry and painting company in Southwest Florida. Crown molding is the specialty. The same team also installs interior doors, baseboards, trim, accent walls, tongue-and-groove and shiplap ceilings, custom wood beams, custom fireplaces, and window finishes, and takes remodeling projects. Interior and exterior painting can be hired on its own.",
   social: {
     instagram: "https://www.instagram.com/mouraconstructiongroup/",
     facebook: "",
@@ -141,7 +141,11 @@ export type ServiceId =
   | "crown-molding"
   | "interior-doors"
   | "baseboards-and-trim"
-  | "custom-accent-walls";
+  | "custom-accent-walls"
+  | "ceilings"
+  | "wood-beams-and-fireplaces"
+  | "window-finishes"
+  | "painting";
 
 export type Project = {
   id: string;
@@ -164,8 +168,31 @@ export const projectCategories: { id: ProjectCategory; label: string }[] = [
   { id: "accent-walls", label: "Accent Walls" },
 ];
 
-/** Incluir um item só depois que o Victor aprovar a foto. */
-export const projects: Project[] = [];
+/** Fotos publicadas a partir do Instagram oficial, na ordem pedida: ambiente inteiro, depois o canto. */
+export const projects: Project[] = [
+  {
+    id: "crown-tray-room",
+    title: "Crown Molding Around the Room",
+    category: "crown-molding",
+    image: "/work/crown-room-naples.jpg",
+    alt: "Living room with crown molding wrapping a tray ceiling",
+    caption: "Crown molding follows the tray ceiling around the room.",
+    city: "Naples",
+    width: 1440,
+    height: 1800,
+  },
+  {
+    id: "crown-tray-corner",
+    title: "Crown Molding at the Corner",
+    category: "crown-molding",
+    image: "/work/crown-corner-naples.jpg",
+    alt: "Crown molding turning the corner of a tray ceiling",
+    caption: "The same crown, seen up close where the tray ceiling turns the corner.",
+    city: "Naples",
+    width: 1440,
+    height: 1791,
+  },
+];
 
 export function publishedProjects() {
   return projects.filter(
@@ -190,7 +217,7 @@ export type ServiceContent = {
   navLabel: string;
   linkLabel: string;
   icon: IconName;
-  cardImage: MediaImage;
+  cardImage?: MediaImage;
   homeCard?: string;
   h1: string;
   metaTitle: string;
@@ -314,6 +341,112 @@ export const services: ServiceContent[] = [
     ],
     images: () => site.media.accentWalls,
   },
+  {
+    id: "ceilings",
+    href: "/services/ceilings",
+    navLabel: "T&G & Shiplap Ceilings",
+    linkLabel: "Tongue-and-groove and shiplap ceilings",
+    icon: "grid-3x3",
+    homeCard:
+      "Tongue-and-groove and shiplap ceilings indoors, and on covered porches and lanais.",
+    h1: "Tongue-and-Groove & Shiplap Ceilings",
+    metaTitle: "Tongue-and-Groove & Shiplap Ceilings in Southwest Florida | Moura Construction Group",
+    metaDescription:
+      "Tongue-and-groove and shiplap ceilings for indoor rooms, covered porches, and lanais in Southwest Florida. Text the location and photos of the ceiling.",
+    lede: "Tongue-and-groove and shiplap ceilings use boards to finish the overhead surface. We install them in indoor rooms and on covered porches and lanais throughout Southwest Florida.",
+    scopeTitle: "Indoor rooms, covered porches, and lanais",
+    scope: [
+      "Tongue-and-groove boards interlock along the edge. Shiplap boards overlap with a narrow shadow line. Both can finish a ceiling instead of leaving it as a plain surface.",
+      "The same ceiling treatments are installed indoors and outside, on covered porches and lanais. A covered structure is part of the scope. An open, uncovered roof is not described here.",
+      "Photos of the ceiling, and a note about whether the space is an indoor room, a porch, or a lanai, are enough to start the estimate.",
+    ],
+    estimate: [
+      "Your city",
+      "Whether the ceiling is indoors, on a covered porch, or on a lanai",
+      "Photos of the ceiling",
+      "Tongue-and-groove or shiplap, if you already know which one",
+    ],
+    images: () => [],
+  },
+  {
+    id: "wood-beams-and-fireplaces",
+    href: "/services/wood-beams-and-fireplaces",
+    navLabel: "Wood Beams & Fireplaces",
+    linkLabel: "Custom wood beams and fireplaces",
+    icon: "columns",
+    homeCard: "Custom wood beams and a custom fireplace, built for the room they sit in.",
+    h1: "Custom Wood Beams & Fireplaces",
+    metaTitle: "Custom Wood Beams & Fireplaces in Southwest Florida | Moura Construction Group",
+    metaDescription:
+      "Custom wood beams and custom fireplaces for homes in Southwest Florida. Send photos of the ceiling or the fireplace wall and the city.",
+    lede: "Custom wood beams and a custom fireplace are built for the room they occupy. A beam changes the ceiling. A fireplace wall changes the focal point. Both are finish carpentry, planned from the space you have.",
+    scopeTitle: "Beams and the fireplace wall",
+    scope: [
+      "Custom wood beams are sized and placed for the ceiling they cross. Photos of the ceiling show the span and what is already up there.",
+      "A custom fireplace is the finished surround and the wall around it. Photos of that wall, and a reference if you have one, show the direction.",
+      "These can be part of a larger remodeling project. Crown molding can still be planned for the same rooms.",
+    ],
+    estimate: [
+      "Your city",
+      "Photos of the ceiling, for beams",
+      "Photos of the fireplace wall, for a fireplace",
+      "A visual reference, if you have one",
+    ],
+    images: () => [],
+  },
+  {
+    id: "window-finishes",
+    href: "/services/window-finishes",
+    navLabel: "Window Finishes",
+    linkLabel: "Window sills and wood valances",
+    icon: "window",
+    homeCard: "Window finishes, including window sills and custom wood valances.",
+    h1: "Window Sills & Custom Wood Valances",
+    metaTitle: "Window Sills & Custom Wood Valances in Southwest Florida | Moura Construction Group",
+    metaDescription:
+      "Window finishes in Southwest Florida, including window sills and custom wood valances. Send photos of the windows and your city.",
+    lede: "Window finishes complete the opening. That includes the window sill and a custom wood valance above the window, built to sit with the trim already in the room.",
+    scopeTitle: "Sills and valances",
+    scope: [
+      "A window sill is the finished horizontal piece at the bottom of the window. A custom wood valance is the wood treatment across the top.",
+      "Both are planned from the windows you have. Photos of the openings show the width and what the new pieces need to meet.",
+      "If crown molding, casing, or paint is part of the same room, say so when you text. Each of those also has its own page.",
+    ],
+    estimate: [
+      "Your city",
+      "Photos of the windows",
+      "Whether you want sills, valances, or both",
+      "A style reference, if you have one",
+    ],
+    images: () => [],
+  },
+  {
+    id: "painting",
+    href: "/services/painting",
+    navLabel: "Painting",
+    linkLabel: "Interior and exterior painting",
+    icon: "brush",
+    homeCard:
+      "Interior and exterior painting for walls, ceilings, doors, trim, and cabinets. Available on its own.",
+    h1: "Interior & Exterior Painting",
+    metaTitle: "Interior & Exterior Painting in Southwest Florida | Moura Construction Group",
+    metaDescription:
+      "Interior and exterior painting in Southwest Florida for walls, ceilings, doors, trim, and cabinets. Painting can be hired on its own. Text or call for an estimate.",
+    lede: "Interior and exterior painting covers walls, ceilings, doors, trim, and cabinets. You can hire the painting by itself. It does not have to be attached to a carpentry project.",
+    scopeTitle: "What the painting covers",
+    scope: [
+      "Interior painting includes walls, ceilings, doors, trim, and cabinets. Exterior painting covers the outside surfaces you want refinished.",
+      "Painting is its own service. A room that only needs paint can be estimated without crown molding, doors, or other carpentry.",
+      "When paint follows new trim or a new ceiling, the two can be scheduled together. Say which surfaces you want painted and send photos of them.",
+    ],
+    estimate: [
+      "Your city",
+      "Interior, exterior, or both",
+      "The surfaces: walls, ceilings, doors, trim, cabinets",
+      "Photos of those surfaces",
+    ],
+    images: () => [],
+  },
 ];
 
 export function serviceById(id: ServiceId) {
@@ -356,6 +489,18 @@ export const cities: { name: string; text: string }[] = [
   {
     name: "Lehigh Acres",
     text: "Homes in Lehigh Acres can be updated with crown molding, interior doors, baseboards, trim, and accent walls. Start with the city and photos of the space.",
+  },
+  {
+    name: "Punta Gorda",
+    text: "Punta Gorda is part of the Southwest Florida service area. It is not an office address. Text the city with photos of the rooms, ceiling, or exterior you want finished.",
+  },
+  {
+    name: "Port Charlotte",
+    text: "We take finish carpentry and painting work in Port Charlotte. Send the city, the type of work, and a few photos so the trip can be confirmed.",
+  },
+  {
+    name: "Estero",
+    text: "Estero homes are included in the same service area. Crown molding, the other finish carpentry, and painting can all be requested from there.",
   },
 ];
 

@@ -6,7 +6,7 @@ import { publishedProjects, site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Finish Carpentry Projects in Southwest Florida | Moura Construction Group",
   description:
-    "Finish carpentry projects by Moura Construction Group in Southwest Florida, including crown molding, interior doors, baseboards, and custom accent walls.",
+    "Crown molding projects by Moura Construction Group in Southwest Florida, including a full room and a closer look at the corner.",
   path: "/projects",
 });
 
@@ -19,8 +19,8 @@ export default function ProjectsPage() {
         <div className="wrap">
           <h1>Finish Carpentry Projects</h1>
           <p className="lede">
-            Crown molding comes first, then interior doors, baseboards, and accent walls. A project
-            appears here only after the photograph is approved.
+            Crown molding comes first. These photographs show the molding around a room, then a
+            closer look at the corner.
           </p>
         </div>
       </section>
