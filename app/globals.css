@@ -1769,6 +1769,109 @@ a {
   }
 }
 
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-photo {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-up-sm {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *,
+  .page-hero .wrap > * {
+    animation: enter-up 0.7s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  }
+
+  .hero-copy > *:nth-child(1),
+  .page-hero .wrap > *:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+
+  .hero-copy > *:nth-child(2),
+  .page-hero .wrap > *:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+
+  .hero-copy > *:nth-child(3),
+  .page-hero .wrap > *:nth-child(3) {
+    animation-delay: 0.22s;
+  }
+
+  .hero-copy > *:nth-child(4),
+  .page-hero .wrap > *:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head,
+    .loose-photo,
+    .service-card,
+    .project-card,
+    .feature-service,
+    .work-video,
+    .contact-card,
+    .city-grid li,
+    .prose > * {
+      animation: enter-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    .loose-photo,
+    .work-video {
+      animation-name: enter-photo;
+    }
+  }
+
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .section-head,
+    .loose-photo,
+    .service-card,
+    .project-card,
+    .feature-service,
+    .work-video,
+    .contact-card,
+    .city-grid li,
+    .prose > *,
+    .hero-copy > *,
+    .page-hero .wrap > * {
+      animation-name: enter-up-sm;
+      animation-duration: 0.5s;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1781,6 +1884,7 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    animation-timeline: auto !important;
   }
 }
 
