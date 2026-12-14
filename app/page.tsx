@@ -34,17 +34,19 @@ export default function HomePage() {
 
   const heroCopy = (
     <div className="hero-copy">
-      <p className="hero-kicker">Custom Finish Carpentry &amp; Painting in Southwest Florida</p>
+      <p className="hero-kicker">Southwest Florida</p>
       <h1>Crown Molding Specialists</h1>
       <p className="lede">
-        Crown molding is the specialty. The same crew also handles finish carpentry, painting, and
-        remodeling projects across Southwest Florida.
+        Custom finish carpentry and painting for homes across Southwest Florida.
       </p>
-      <CtaPair primaryLabel="Get a Crown Molding Estimate" />
-      <Link className="text-link" href="/services/crown-molding">
-        Explore Crown Molding
-        <Icon name="arrow-right" />
-      </Link>
+      <div className="hero-actions">
+        <a className="btn btn-primary" href={site.smsHref}>
+          Text Us for an Estimate
+        </a>
+        <Link className="hero-text-link" href="/projects">
+          View Our Work
+        </Link>
+      </div>
     </div>
   );
 
@@ -194,7 +196,7 @@ export default function HomePage() {
             controls
             playsInline
             preload="metadata"
-            poster="/work/crown-tray-room.jpg"
+            poster="/work/modern-crown-room.jpg"
           >
             <source src={site.media.walkthrough} type="video/mp4" />
           </video>

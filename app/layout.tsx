@@ -1,5 +1,5 @@
 import type { Viewport } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Barlow_Condensed, Inter, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -21,6 +21,13 @@ const sans = Inter({
   display: "swap",
 });
 
+const serif = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export const metadata = rootMetadata();
 
 export const viewport: Viewport = {
@@ -32,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-US" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en-US" className={`${display.variable} ${sans.variable} ${serif.variable}`}>
       <body>
         <JsonLd data={businessJsonLd()} />
         <a className="skip-link" href="#main">

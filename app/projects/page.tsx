@@ -20,8 +20,8 @@ export default function ProjectsPage() {
           <h1>Finish Carpentry Projects</h1>
           <p className="lede">
             Crown molding comes first: the molding around a room, then the corner of the tray
-            ceiling. The rest of the grid is ceilings, a fireplace wall in Sanibel before and
-            after, accent walls, trim, windows, and a kitchen island.
+            ceiling. The rest of the grid is ceilings, a fireplace, accent walls, trim, windows,
+            and a kitchen island.
           </p>
           <p className="page-actions">
             <a

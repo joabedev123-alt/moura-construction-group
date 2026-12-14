@@ -11,9 +11,8 @@ import type { IconName } from "@/components/icon-paths";
  * em public/WhatsApp. O fundo preto foi removido para assentar no header
  * e no rodapé. Mockups de cartão, uniforme, caminhonete e fachada não
  * entram como obras.
- * Fotos em public/work vêm da pasta Moura_Website (galeria 01 e o
- * antes da lareira). Miniaturas de 150px ficam de fora. O catálogo
- * de portfólio indica Crown Molding 01 na homepage.
+ * As fotos em public/work são visuais modernos do tipo de acabamento.
+ * Não são registros de um endereço, e não levam cidade nem antes/depois.
  */
 
 export type MediaImage = {
@@ -42,122 +41,122 @@ export const allowIndexing =
   !siteUrl.includes("127.0.0.1");
 
 const heroImage: HeroImage = {
-  src: "/work/crown-tray-hero.jpg",
-  alt: "Living room with crown molding wrapping a tray ceiling",
-  width: 1440,
-  height: 1800,
-  objectPosition: "center 18%",
+  src: "/work/modern-hero.jpg",
+  alt: "Living room with white crown molding, French doors, and a water view",
+  width: 1280,
+  height: 720,
+  objectPosition: "center center",
 };
 
 const crownRoomImage: MediaImage = {
-  src: "/work/crown-tray-room.jpg",
-  alt: "Living room with crown molding wrapping a tray ceiling",
-  width: 1440,
-  height: 1800,
+  src: "/work/modern-crown-room.jpg",
+  alt: "Bright living room with crown molding wrapping a tray ceiling",
+  width: 1152,
+  height: 864,
   caption: "Crown molding follows the tray ceiling around the room.",
 };
 
 const crownDetailImage: MediaImage = {
-  src: "/work/crown-tray-corner.jpg",
-  alt: "Crown molding turning the corner of a tray ceiling above a dining table",
-  width: 1440,
-  height: 1800,
-  caption: "The same crown, where the tray ceiling turns the corner.",
+  src: "/work/modern-crown-corner.jpg",
+  alt: "Close view of white crown molding turning a ceiling corner",
+  width: 1152,
+  height: 864,
+  caption: "The crown profile, where the ceiling turns the corner.",
 };
 
 const doorImage: MediaImage = {
-  src: "/work/entry-doors.jpg",
-  alt: "Entry hall with interior doors, casing, and beadboard wainscoting",
-  width: 1440,
-  height: 1440,
-  caption: "Interior doors and casing in an entry finished with beadboard.",
+  src: "/work/modern-doors.jpg",
+  alt: "White interior door with thick casing in a bright hallway",
+  width: 1152,
+  height: 864,
+  caption: "An interior door framed with casing that meets the trim.",
 };
 
 const trimImage: MediaImage = {
-  src: "/work/baseboard-arch.jpg",
-  alt: "White baseboard along columns and an arched opening",
-  width: 1440,
-  height: 1800,
-  caption: "Baseboard running along the columns and through the arch.",
+  src: "/work/modern-baseboard.jpg",
+  alt: "Tall white baseboard meeting a light wood floor at a cased opening",
+  width: 1152,
+  height: 864,
+  caption: "Baseboard running into a cased opening.",
 };
 
 const wainscotImage: MediaImage = {
-  src: "/work/wainscot-detail.jpg",
-  alt: "Close view of white beadboard wainscoting and chair rail",
-  width: 1440,
-  height: 1440,
-  caption: "Beadboard and chair rail along the entry.",
+  src: "/work/modern-wainscot.jpg",
+  alt: "White raised-panel wainscoting and chair rail in an entry",
+  width: 1152,
+  height: 864,
+  caption: "Raised-panel wainscoting along the entry.",
 };
 
 const accentImage: MediaImage = {
-  src: "/work/media-wall.jpg",
-  alt: "Navy paneled media wall with a television",
-  width: 1440,
-  height: 1080,
-  caption: "A paneled media wall.",
+  src: "/work/modern-accent.jpg",
+  alt: "Warm white fluted accent wall in a bright living room",
+  width: 1152,
+  height: 864,
+  caption: "A fluted panel accent wall.",
 };
 
 const accentGridImage: MediaImage = {
-  src: "/work/accent-grid.jpg",
-  alt: "Gray grid molding covering a bedroom wall",
-  width: 1440,
-  height: 1080,
+  src: "/work/modern-grid.jpg",
+  alt: "Picture-frame grid molding on a soft greige bedroom wall",
+  width: 1152,
+  height: 864,
   caption: "Grid molding across one wall.",
 };
 
 const hallwayImage: MediaImage = {
-  src: "/work/hallway-panels.jpg",
+  src: "/work/modern-hallway.jpg",
   alt: "Hallway with raised panel molding, crown, and baseboard",
-  width: 1440,
-  height: 1800,
+  width: 1152,
+  height: 864,
   caption: "Panel molding, crown, and baseboard in one hallway.",
 };
 
 const woodPlanksImage: MediaImage = {
-  src: "/work/wood-planks.jpg",
-  alt: "Dark wood planks set into a covered ceiling opening",
-  width: 1440,
-  height: 1080,
-  caption: "Wood planks in a covered opening.",
+  src: "/work/modern-planks.jpg",
+  alt: "Light wood tongue-and-groove ceiling meeting white crown molding",
+  width: 1152,
+  height: 864,
+  caption: "Tongue-and-groove boards finished with crown.",
 };
 
 const ceilingImage: MediaImage = {
-  src: "/work/ceiling-porch.jpg",
-  alt: "Tongue-and-groove wood ceiling on a covered porch",
-  width: 1440,
-  height: 1082,
-  caption: "Tongue-and-groove boards on a covered porch.",
+  src: "/work/modern-porch.jpg",
+  alt: "White tongue-and-groove ceiling on a covered lanai facing the water",
+  width: 1152,
+  height: 864,
+  caption: "Tongue-and-groove boards on a covered lanai.",
 };
 
 const fireplaceAfterImage: MediaImage = {
-  src: "/work/fireplace-after.jpg",
-  alt: "Finished shiplap fireplace wall with wood shelves and arched niches",
-  width: 4095,
-  height: 4096,
-  caption: "The fireplace wall after shiplap, shelves, and new trim.",
+  src: "/work/modern-fireplace.jpg",
+  alt: "Modern fireplace with a wood mantel and crown molding above",
+  width: 1152,
+  height: 864,
+  caption: "A fireplace wall with a wood mantel and crown above.",
 };
 
-const fireplaceBeforeImage: MediaImage = {
-  src: "/work/fireplace-before.jpg",
-  alt: "Fireplace wall before the shiplap and wood shelf rebuild",
-  width: 4096,
-  height: 4096,
-  caption: "The same fireplace wall before the rebuild.",
+const beamsImage: MediaImage = {
+  src: "/work/modern-beams.jpg",
+  alt: "Whitewashed wood beams crossing a ceiling with crown molding",
+  width: 1152,
+  height: 864,
+  caption: "Wood beams crossing a ceiling finished with crown.",
 };
 
 const windowImage: MediaImage = {
-  src: "/work/window-trim.jpg",
-  alt: "White window casing and sill beside painted wainscoting",
-  width: 1440,
-  height: 1800,
-  caption: "Window casing and sill next to the wall finish.",
+  src: "/work/modern-window.jpg",
+  alt: "Tall window with white casing, a deep sill, and a wood valance",
+  width: 1152,
+  height: 864,
+  caption: "Window casing, sill, and a wood valance.",
 };
 
 const islandImage: MediaImage = {
-  src: "/work/kitchen-island.jpg",
-  alt: "Navy paneled kitchen island with a light stone top",
-  width: 1440,
-  height: 1197,
+  src: "/work/modern-island.jpg",
+  alt: "White paneled kitchen island with a pale stone top",
+  width: 1152,
+  height: 864,
   caption: "A paneled kitchen island.",
 };
 
@@ -201,7 +200,7 @@ export const site = {
     trim: [wainscotImage, trimImage],
     accentWalls: [accentImage, accentGridImage, hallwayImage, woodPlanksImage],
     ceilings: [ceilingImage],
-    fireplaces: [fireplaceAfterImage, fireplaceBeforeImage],
+    fireplaces: [fireplaceAfterImage, beamsImage],
     windows: [windowImage],
     islands: [islandImage],
     walkthrough: "/media/finish-walkthrough.mp4",
@@ -264,7 +263,6 @@ export const projects: Project[] = [
     image: crownRoomImage.src,
     alt: crownRoomImage.alt,
     caption: crownRoomImage.caption ?? "",
-    city: "Naples",
     width: crownRoomImage.width,
     height: crownRoomImage.height,
   },
@@ -275,35 +273,32 @@ export const projects: Project[] = [
     image: crownDetailImage.src,
     alt: crownDetailImage.alt,
     caption: crownDetailImage.caption ?? "",
-    city: "Naples",
     width: crownDetailImage.width,
     height: crownDetailImage.height,
   },
   {
     id: "fireplace-after",
-    title: "Fireplace Wall, Finished",
+    title: "Fireplace Wall",
     category: "fireplaces",
     image: fireplaceAfterImage.src,
     alt: fireplaceAfterImage.alt,
     caption: fireplaceAfterImage.caption ?? "",
-    city: "Sanibel",
     width: fireplaceAfterImage.width,
     height: fireplaceAfterImage.height,
   },
   {
-    id: "fireplace-before",
-    title: "Fireplace Wall, Before",
-    category: "fireplaces",
-    image: fireplaceBeforeImage.src,
-    alt: fireplaceBeforeImage.alt,
-    caption: fireplaceBeforeImage.caption ?? "",
-    city: "Sanibel",
-    width: fireplaceBeforeImage.width,
-    height: fireplaceBeforeImage.height,
+    id: "wood-beams",
+    title: "Wood Beams",
+    category: "ceilings",
+    image: beamsImage.src,
+    alt: beamsImage.alt,
+    caption: beamsImage.caption ?? "",
+    width: beamsImage.width,
+    height: beamsImage.height,
   },
   {
     id: "media-wall",
-    title: "Paneled Media Wall",
+    title: "Fluted Accent Wall",
     category: "accent-walls",
     image: accentImage.src,
     alt: accentImage.alt,
@@ -353,7 +348,7 @@ export const projects: Project[] = [
   },
   {
     id: "entry-doors",
-    title: "Entry Doors and Beadboard",
+    title: "Interior Door and Casing",
     category: "interior-doors",
     image: doorImage.src,
     alt: doorImage.alt,
@@ -363,7 +358,7 @@ export const projects: Project[] = [
   },
   {
     id: "wainscot-detail",
-    title: "Beadboard Wainscoting",
+    title: "Raised-Panel Wainscoting",
     category: "baseboards-and-trim",
     image: wainscotImage.src,
     alt: wainscotImage.alt,
