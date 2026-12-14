@@ -118,42 +118,12 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
         }}
       >
         {active ? (
-          <div className="lightbox-body">
-            <div className="lightbox-bar">
-              <button type="button" className="icon-button" onClick={() => dialogRef.current?.close()}>
-                <Icon name="x-lg" />
-                <span className="sr-only">Close</span>
-              </button>
-            </div>
-            {active.videoUrl ? (
-              <video key={active.id} controls preload="none" playsInline poster={active.image}>
-                <source src={active.videoUrl} />
-              </video>
-            ) : (
-              <Image
-                src={active.image}
-                alt={active.alt}
-                width={active.width}
-                height={active.height}
-                sizes="100vw"
-                className="lightbox-image"
-              />
-            )}
-            <div className="lightbox-copy">
-              <h2 id={titleId}>{active.title}</h2>
-              <p>{active.caption}</p>
-              {active.city ? <p>{active.city}</p> : null}
-              {active.reelUrl ? (
-                <a href={active.reelUrl} target="_blank" rel="noopener noreferrer">
-                  Watch this reel
-                </a>
-              ) : null}
-            </div>
+          <>
             {visible.length > 1 ? (
-              <div className="lightbox-nav">
+              <>
                 <button
                   type="button"
-                  className="icon-button"
+                  className="lightbox-arrow lightbox-arrow-prev"
                   onClick={() => {
                     const next = (activeIndex - 1 + visible.length) % visible.length;
                     setActiveId(visible[next].id);
@@ -164,7 +134,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                 </button>
                 <button
                   type="button"
-                  className="icon-button"
+                  className="lightbox-arrow lightbox-arrow-next"
                   onClick={() => {
                     const next = (activeIndex + 1) % visible.length;
                     setActiveId(visible[next].id);
@@ -173,9 +143,43 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   <Icon name="arrow-right" />
                   <span className="sr-only">Next photo</span>
                 </button>
-              </div>
+              </>
             ) : null}
-          </div>
+            <div className="lightbox-body">
+              <div className="lightbox-bar">
+                <button type="button" className="icon-button" onClick={() => dialogRef.current?.close()}>
+                  <Icon name="x-lg" />
+                  <span className="sr-only">Close</span>
+                </button>
+              </div>
+              <div className="lightbox-stage">
+                {active.videoUrl ? (
+                  <video key={active.id} controls preload="none" playsInline poster={active.image}>
+                    <source src={active.videoUrl} />
+                  </video>
+                ) : (
+                  <Image
+                    src={active.image}
+                    alt={active.alt}
+                    width={active.width}
+                    height={active.height}
+                    sizes="(min-width: 1024px) 960px, 100vw"
+                    className="lightbox-image"
+                  />
+                )}
+              </div>
+              <div className="lightbox-copy">
+                <h2 id={titleId}>{active.title}</h2>
+                <p>{active.caption}</p>
+                {active.city ? <p>{active.city}</p> : null}
+                {active.reelUrl ? (
+                  <a href={active.reelUrl} target="_blank" rel="noopener noreferrer">
+                    Watch this reel
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </>
         ) : null}
       </dialog>
     </div>

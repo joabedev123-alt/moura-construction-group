@@ -10,6 +10,7 @@ import {
   featuredProjects,
   services,
   site,
+  testimonials,
 } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -258,6 +259,43 @@ export default function HomePage() {
               </a>
             </>
           )}
+        </div>
+      </section>
+
+      <section className="section section-light" aria-labelledby="reviews-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Client comments</p>
+            <h2 id="reviews-title">What Homeowners Say</h2>
+            <p>
+              Comments from homeowners about crown molding, trim, painting, and how the work was
+              handled.
+            </p>
+          </div>
+          <ul className="review-grid">
+            {testimonials.map((review) => (
+              <li key={review.id}>
+                <article className="review-card">
+                  {review.stars ? (
+                    <p className="review-stars" aria-label={`${review.stars} out of 5`}>
+                      <span aria-hidden="true">★★★★★</span>
+                    </p>
+                  ) : null}
+                  <blockquote className="review-quote">
+                    <p>{review.quote}</p>
+                  </blockquote>
+                  <footer className="review-meta">
+                    <p className="review-name">{review.name}</p>
+                    <p>
+                      {review.service}
+                      <span aria-hidden="true"> · </span>
+                      {review.date}
+                    </p>
+                  </footer>
+                </article>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -4,8 +4,10 @@ import type { IconName } from "@/components/icon-paths";
  * Configuração única da Moura Construction Group.
  * Header, rodapé, páginas, CTAs e dados estruturados leem este arquivo.
  *
- * Não preencher endereço, horário, preços, avaliações, licenças, seguros
- * ou outras credenciais sem confirmação. Cidades são área atendida, não sede.
+ * Não preencher endereço, horário, preços, licenças, seguros ou outras
+ * credenciais sem confirmação. Cidades são área atendida, não sede.
+ * Depoimentos vêm de Moura_Reviews. A nota 5,0 de 25 não entra: ela é do
+ * perfil Crown Doctor LLC em julho de 2024, não uma nota atual da Moura.
  *
  * Logos: recorte da assinatura horizontal e da marca quadrada enviadas
  * em public/WhatsApp. O fundo preto foi removido para assentar no header
@@ -717,6 +719,163 @@ export const cities: { name: string; text: string }[] = [
   {
     name: "Estero",
     text: "Estero homes are included in the same service area. Crown molding, the other finish carpentry, and painting can all be requested from there.",
+  },
+];
+
+export type Testimonial = {
+  id: string;
+  name: string;
+  service: string;
+  date: string;
+  quote: string;
+  stars?: 5;
+};
+
+/** Comentários copiados de Moura_Reviews, sem a nota agregada. */
+export const testimonials: Testimonial[] = [
+  {
+    id: "wayne-t",
+    name: "Wayne T.",
+    service: "Crown molding",
+    date: "Jul 20, 2024",
+    stars: 5,
+    quote:
+      "I had crown molding installed throughout the majority of my home. Very professional job, with high attention to detail. Great communication and trustworthiness. I'm very pleased with the results. I highly recommend them.",
+  },
+  {
+    id: "deirdre-c",
+    name: "Deirdre c.",
+    service: "Crown molding and custom island",
+    date: "Jun 29, 2021",
+    stars: 5,
+    quote:
+      "True artisans. Skillfully and efficiently installed crown moldings throughout my home + removed closet doors plus added craftsman detail to key doors and windows. But the highlight: they transformed a ‘builder-basic’ kitchen island into a custom showpiece!! They spent the extra time to ensure I was thrilled with all the details - and exceeded my expectations. Everything looks BEAUTIFUL!! Looking forward to having them back for future projects!!",
+  },
+  {
+    id: "dane-w",
+    name: "Dane W.",
+    service: "Kitchen trim",
+    date: "Apr 27, 2021",
+    stars: 5,
+    quote:
+      "They did a great job for a fair price. Even got here and suggested some worthwhile changes to the original scope. Would definitely hire again! Did crown and under cabinet molding in the kitchen and flooring quarter round in all tiled areas.",
+  },
+  {
+    id: "john-p",
+    name: "John P.",
+    service: "Kitchen crown molding",
+    date: "Aug 6, 2021",
+    stars: 5,
+    quote:
+      "Installation of Crown Molding in kitchen - not a huge job (<50LF) but many cuts and inner/outer angles. Quick response, came right out to measure and scope out the job, fast estimate, constant communication directly to/from the people doing the work. Guys showed up right on time and did really good work. Spent the right amount of time on the job, didn't slap it up in a rush or waste time. I've worked in Quality Assurance for 40 years so I'm very particular, got my approval. Painted the trim and cleaned up after, overall good work and the best part - the price was the lowest among three bids in the area without compromising materials or workmanship. Only down side is they are very busy and schedule jobs a few weeks out. Would recommend and use them again.",
+  },
+  {
+    id: "kate-b",
+    name: "Kate B.",
+    service: "Trim work",
+    date: "Feb 28, 2021",
+    stars: 5,
+    quote:
+      "The Guys were great, very professional, very neat and the finished trim work was beautiful.",
+  },
+  {
+    id: "william-l",
+    name: "William L.",
+    service: "Trim and finish work",
+    date: "Mar 8, 2021",
+    stars: 5,
+    quote:
+      "These guys are fantastic. I called them at 9AM on a Friday morning and they came to my home the same day at 5:30PM to provide an estimate. There price was reasonable, and I asked them when they could start - they started the same day and finished everything in two hours! I’ve made quite a few renovations to my home and I’m becoming more and more familiar with contractors and their availability and how quickly they complete the work - the Crown Doctor provided unbelievable service and responsiveness. It’s incredibly rare. They’re great and their prices are fair. I will definitely use them for all my trim and finish work. I cannot recommend them enough.",
+  },
+  {
+    id: "eileen-l",
+    name: "Eileen L.",
+    service: "Beadboard and painting",
+    date: "Oct 13, 2021",
+    stars: 5,
+    quote:
+      "I had a simple project to come in and add some bead board and trim with hooks in my bathroom. It came out exactly the way I planned. They were on-time professional very efficient even with working in such a small space. They also painted it and finished everything off. You can tell that they are very meticulous at what they do. Going to hire them for another project to put Crown molding and Wainscoting throughout my condo when I don’t have renters there. Thanks again!!",
+  },
+  {
+    id: "dina-s",
+    name: "Dina S.",
+    service: "Design collaboration",
+    date: "May 5, 2021",
+    stars: 5,
+    quote:
+      "The Crown Doctors were amazing! They are proven to provide excellent work quality. They are very responsive and very accommodating to our needs. Both Eberton and Victor are open to creative collaboration in order to satisfy our wants in our new home. Because of their proven high quality of work, the neighborhood hired them as well to have the same stuff done to their homes. They are punctual and professional as well. We will definitely hire them over and over again.",
+  },
+  {
+    id: "eric-e",
+    name: "Eric E.",
+    service: "Service",
+    date: "Jul 30, 2024",
+    stars: 5,
+    quote:
+      "WOW! I am thoroughly impressed with these guys. I wish I could have marked all of the above... These guys are punctual, professional, super nice and polite and very affordable. And the job looks amazing! I would hire them again in a heartbeat...",
+  },
+  {
+    id: "christine-h",
+    name: "Christine H.",
+    service: "Scheduling",
+    date: "Jun 9, 2021",
+    stars: 5,
+    quote: "They showed up when they said they would, did an excellent job and completed ahead of schedule.",
+  },
+  {
+    id: "rick-m",
+    name: "Rick M.",
+    service: "Value",
+    date: "Jul 28, 2021",
+    stars: 5,
+    quote: "Excellent work! On time and good value. I would recommend to others.",
+  },
+  {
+    id: "jane-c",
+    name: "Jane C.",
+    service: "Recommendation",
+    date: "Sep 25, 2021",
+    stars: 5,
+    quote: "Very good. Highly recommend. Will definitely call on them again.",
+  },
+  {
+    id: "ramona-p",
+    name: "Ramona P.",
+    service: "Responsiveness",
+    date: "Oct 6, 2021",
+    stars: 5,
+    quote:
+      "Crown Dr responded promptly, scheduled a quote right away, and did a fantastic job at a great price. Would absolutely recommend them!",
+  },
+  {
+    id: "john-a",
+    name: "John a.",
+    service: "Professionalism",
+    date: "Jul 17, 2024",
+    stars: 5,
+    quote: "Very professional",
+  },
+  {
+    id: "debbie-williams",
+    name: "Debbie Shrewsbery Williams",
+    service: "Shiplap, crown, and painting",
+    date: "Jul 9, 2021",
+    quote:
+      "We have had them out for several jobs now. They are prompt, knowledgeable, skilled, polite, fair priced, and just overall the best contractors! I would highly recommend!!! They have exceeded all our expectations!! I show them a picture of what I want and it looked even better than the pics!! They had pics and suggestions also which really helped!! We did use several of their ideas! They did three shiplap walls for us, crown moulding, baseboards, quarter round, decorative mounding around our bedroom, installed floating shelves, and painted!! I may have left something out but suffice it to say it was a LOT of work!! We simply LOVE them and would have them back in a heartbeat for another project!!!",
+  },
+  {
+    id: "rosemary-abreu",
+    name: "@rosemaryabreu",
+    service: "Finished work",
+    date: "Jul 9, 2021",
+    quote: "Thanks for the amazing job!!!! Love it!!!!",
+  },
+  {
+    id: "homeowner-2022",
+    name: "Homeowner",
+    service: "Finished work",
+    date: "Sep 21, 2022",
+    quote: "I just got home and it looks even prettier in person! Thank you so much!",
   },
 ];
 
