@@ -79,22 +79,23 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
       <ul className="project-grid">
         {visible.map((project) => (
           <li key={project.id}>
+            <button
+              type="button"
+              id={`project-trigger-${project.id}`}
+              className="project-open"
+              onClick={() => open(project)}
+              aria-label={`Enlarge photo: ${project.title}`}
+            >
+              <Image
+                className="loose-photo"
+                src={project.image}
+                alt={project.alt}
+                width={project.width}
+                height={project.height}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              />
+            </button>
             <article className="project-card">
-              <button
-                type="button"
-                id={`project-trigger-${project.id}`}
-                className="project-open"
-                onClick={() => open(project)}
-                aria-label={`Enlarge photo: ${project.title}`}
-              >
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  width={project.width}
-                  height={project.height}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                />
-              </button>
               <div className="project-copy">
                 <p className="eyebrow">{categoryLabel(project.category)}</p>
                 <h2>{project.title}</h2>

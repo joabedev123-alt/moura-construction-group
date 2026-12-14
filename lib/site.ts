@@ -11,8 +11,9 @@ import type { IconName } from "@/components/icon-paths";
  * em public/WhatsApp. O fundo preto foi removido para assentar no header
  * e no rodapé. Mockups de cartão, uniforme, caminhonete e fachada não
  * entram como obras.
- * Fotos em public/work ilustram cada serviço. A galeria de projetos
- * continua vazia até o Victor aprovar fotos de obras reais.
+ * Fotos em public/work vêm da pasta Moura_Website (galeria 01 e o
+ * antes da lareira). Miniaturas de 150px ficam de fora. O catálogo
+ * de portfólio indica Crown Molding 01 na homepage.
  */
 
 export type MediaImage = {
@@ -41,51 +42,123 @@ export const allowIndexing =
   !siteUrl.includes("127.0.0.1");
 
 const heroImage: HeroImage = {
-  src: "/work/crown-hero.jpg",
-  alt: "White crown molding along the joint where the living room walls meet the ceiling",
-  width: 1280,
-  height: 720,
-  objectPosition: "center 22%",
+  src: "/work/crown-tray-hero.jpg",
+  alt: "Living room with crown molding wrapping a tray ceiling",
+  width: 1440,
+  height: 1800,
+  objectPosition: "center 18%",
 };
 
 const crownRoomImage: MediaImage = {
-  src: "/work/crown-room.jpg",
-  alt: "Crown molding continuing around the ceiling line of a dining room",
-  width: 1152,
-  height: 864,
-  caption: "The molding follows the ceiling from wall to wall.",
+  src: "/work/crown-tray-room.jpg",
+  alt: "Living room with crown molding wrapping a tray ceiling",
+  width: 1440,
+  height: 1800,
+  caption: "Crown molding follows the tray ceiling around the room.",
 };
 
 const crownDetailImage: MediaImage = {
-  src: "/work/crown-detail.jpg",
-  alt: "Close view of a mitered crown molding corner where the wall meets the ceiling",
-  width: 1152,
-  height: 864,
-  caption: "Inside corners are cut so the profile continues around the room.",
+  src: "/work/crown-tray-corner.jpg",
+  alt: "Crown molding turning the corner of a tray ceiling above a dining table",
+  width: 1440,
+  height: 1800,
+  caption: "The same crown, where the tray ceiling turns the corner.",
 };
 
 const doorImage: MediaImage = {
-  src: "/work/interior-door.jpg",
-  alt: "Interior door with casing that meets the baseboard",
-  width: 1152,
-  height: 864,
-  caption: "The casing frames the opening and meets the baseboard.",
+  src: "/work/entry-doors.jpg",
+  alt: "Entry hall with interior doors, casing, and beadboard wainscoting",
+  width: 1440,
+  height: 1440,
+  caption: "Interior doors and casing in an entry finished with beadboard.",
 };
 
 const trimImage: MediaImage = {
-  src: "/work/baseboard-trim.jpg",
-  alt: "White baseboard meeting door casing and window trim",
-  width: 1152,
-  height: 864,
-  caption: "Baseboard, door casing, and window trim in one finish.",
+  src: "/work/baseboard-arch.jpg",
+  alt: "White baseboard along columns and an arched opening",
+  width: 1440,
+  height: 1800,
+  caption: "Baseboard running along the columns and through the arch.",
+};
+
+const wainscotImage: MediaImage = {
+  src: "/work/wainscot-detail.jpg",
+  alt: "Close view of white beadboard wainscoting and chair rail",
+  width: 1440,
+  height: 1440,
+  caption: "Beadboard and chair rail along the entry.",
 };
 
 const accentImage: MediaImage = {
-  src: "/work/accent-wall.jpg",
-  alt: "Accent wall with decorative panel molding and a shiplap center",
-  width: 1152,
-  height: 864,
-  caption: "Decorative molding and shiplap on a single wall.",
+  src: "/work/media-wall.jpg",
+  alt: "Navy paneled media wall with a television",
+  width: 1440,
+  height: 1080,
+  caption: "A paneled media wall.",
+};
+
+const accentGridImage: MediaImage = {
+  src: "/work/accent-grid.jpg",
+  alt: "Gray grid molding covering a bedroom wall",
+  width: 1440,
+  height: 1080,
+  caption: "Grid molding across one wall.",
+};
+
+const hallwayImage: MediaImage = {
+  src: "/work/hallway-panels.jpg",
+  alt: "Hallway with raised panel molding, crown, and baseboard",
+  width: 1440,
+  height: 1800,
+  caption: "Panel molding, crown, and baseboard in one hallway.",
+};
+
+const woodPlanksImage: MediaImage = {
+  src: "/work/wood-planks.jpg",
+  alt: "Dark wood planks set into a covered ceiling opening",
+  width: 1440,
+  height: 1080,
+  caption: "Wood planks in a covered opening.",
+};
+
+const ceilingImage: MediaImage = {
+  src: "/work/ceiling-porch.jpg",
+  alt: "Tongue-and-groove wood ceiling on a covered porch",
+  width: 1440,
+  height: 1082,
+  caption: "Tongue-and-groove boards on a covered porch.",
+};
+
+const fireplaceAfterImage: MediaImage = {
+  src: "/work/fireplace-after.jpg",
+  alt: "Finished shiplap fireplace wall with wood shelves and arched niches",
+  width: 4095,
+  height: 4096,
+  caption: "The fireplace wall after shiplap, shelves, and new trim.",
+};
+
+const fireplaceBeforeImage: MediaImage = {
+  src: "/work/fireplace-before.jpg",
+  alt: "Fireplace wall before the shiplap and wood shelf rebuild",
+  width: 4096,
+  height: 4096,
+  caption: "The same fireplace wall before the rebuild.",
+};
+
+const windowImage: MediaImage = {
+  src: "/work/window-trim.jpg",
+  alt: "White window casing and sill beside painted wainscoting",
+  width: 1440,
+  height: 1800,
+  caption: "Window casing and sill next to the wall finish.",
+};
+
+const islandImage: MediaImage = {
+  src: "/work/kitchen-island.jpg",
+  alt: "Navy paneled kitchen island with a light stone top",
+  width: 1440,
+  height: 1197,
+  caption: "A paneled kitchen island.",
 };
 
 export const site = {
@@ -125,8 +198,14 @@ export const site = {
     crownDetail: crownDetailImage,
     portrait: null as MediaImage | null,
     doors: [doorImage],
-    trim: [trimImage],
-    accentWalls: [accentImage],
+    trim: [wainscotImage, trimImage],
+    accentWalls: [accentImage, accentGridImage, hallwayImage, woodPlanksImage],
+    ceilings: [ceilingImage],
+    fireplaces: [fireplaceAfterImage, fireplaceBeforeImage],
+    windows: [windowImage],
+    islands: [islandImage],
+    walkthrough: "/media/finish-walkthrough.mp4",
+    portfolioCatalog: "/catalogs/moura-portfolio.pdf",
   },
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
 };
@@ -135,7 +214,11 @@ export type ProjectCategory =
   | "crown-molding"
   | "interior-doors"
   | "baseboards-and-trim"
-  | "accent-walls";
+  | "accent-walls"
+  | "ceilings"
+  | "fireplaces"
+  | "window-finishes"
+  | "custom-islands";
 
 export type ServiceId =
   | "crown-molding"
@@ -163,34 +246,160 @@ export type Project = {
 
 export const projectCategories: { id: ProjectCategory; label: string }[] = [
   { id: "crown-molding", label: "Crown Molding" },
-  { id: "interior-doors", label: "Interior Doors" },
-  { id: "baseboards-and-trim", label: "Baseboards & Trim" },
   { id: "accent-walls", label: "Accent Walls" },
+  { id: "ceilings", label: "Ceilings" },
+  { id: "fireplaces", label: "Fireplaces" },
+  { id: "baseboards-and-trim", label: "Baseboards & Trim" },
+  { id: "interior-doors", label: "Interior Doors" },
+  { id: "window-finishes", label: "Window Finishes" },
+  { id: "custom-islands", label: "Custom Islands" },
 ];
 
-/** Fotos publicadas a partir do Instagram oficial, na ordem pedida: ambiente inteiro, depois o canto. */
+/** Galeria 01 da pasta Moura_Website. Crown Molding 01 abre a sequência. */
 export const projects: Project[] = [
   {
     id: "crown-tray-room",
     title: "Crown Molding Around the Room",
     category: "crown-molding",
-    image: "/work/crown-room-naples.jpg",
-    alt: "Living room with crown molding wrapping a tray ceiling",
-    caption: "Crown molding follows the tray ceiling around the room.",
+    image: crownRoomImage.src,
+    alt: crownRoomImage.alt,
+    caption: crownRoomImage.caption ?? "",
     city: "Naples",
-    width: 1440,
-    height: 1800,
+    width: crownRoomImage.width,
+    height: crownRoomImage.height,
   },
   {
     id: "crown-tray-corner",
     title: "Crown Molding at the Corner",
     category: "crown-molding",
-    image: "/work/crown-corner-naples.jpg",
-    alt: "Crown molding turning the corner of a tray ceiling",
-    caption: "The same crown, seen up close where the tray ceiling turns the corner.",
+    image: crownDetailImage.src,
+    alt: crownDetailImage.alt,
+    caption: crownDetailImage.caption ?? "",
     city: "Naples",
-    width: 1440,
-    height: 1791,
+    width: crownDetailImage.width,
+    height: crownDetailImage.height,
+  },
+  {
+    id: "fireplace-after",
+    title: "Fireplace Wall, Finished",
+    category: "fireplaces",
+    image: fireplaceAfterImage.src,
+    alt: fireplaceAfterImage.alt,
+    caption: fireplaceAfterImage.caption ?? "",
+    city: "Sanibel",
+    width: fireplaceAfterImage.width,
+    height: fireplaceAfterImage.height,
+  },
+  {
+    id: "fireplace-before",
+    title: "Fireplace Wall, Before",
+    category: "fireplaces",
+    image: fireplaceBeforeImage.src,
+    alt: fireplaceBeforeImage.alt,
+    caption: fireplaceBeforeImage.caption ?? "",
+    city: "Sanibel",
+    width: fireplaceBeforeImage.width,
+    height: fireplaceBeforeImage.height,
+  },
+  {
+    id: "media-wall",
+    title: "Paneled Media Wall",
+    category: "accent-walls",
+    image: accentImage.src,
+    alt: accentImage.alt,
+    caption: accentImage.caption ?? "",
+    width: accentImage.width,
+    height: accentImage.height,
+  },
+  {
+    id: "grid-molding",
+    title: "Grid Molding",
+    category: "accent-walls",
+    image: accentGridImage.src,
+    alt: accentGridImage.alt,
+    caption: accentGridImage.caption ?? "",
+    width: accentGridImage.width,
+    height: accentGridImage.height,
+  },
+  {
+    id: "hallway-panels",
+    title: "Hallway Panels",
+    category: "accent-walls",
+    image: hallwayImage.src,
+    alt: hallwayImage.alt,
+    caption: hallwayImage.caption ?? "",
+    width: hallwayImage.width,
+    height: hallwayImage.height,
+  },
+  {
+    id: "wood-planks",
+    title: "Wood Plank Ceiling Detail",
+    category: "ceilings",
+    image: woodPlanksImage.src,
+    alt: woodPlanksImage.alt,
+    caption: woodPlanksImage.caption ?? "",
+    width: woodPlanksImage.width,
+    height: woodPlanksImage.height,
+  },
+  {
+    id: "porch-ceiling",
+    title: "Tongue-and-Groove Porch Ceiling",
+    category: "ceilings",
+    image: ceilingImage.src,
+    alt: ceilingImage.alt,
+    caption: ceilingImage.caption ?? "",
+    width: ceilingImage.width,
+    height: ceilingImage.height,
+  },
+  {
+    id: "entry-doors",
+    title: "Entry Doors and Beadboard",
+    category: "interior-doors",
+    image: doorImage.src,
+    alt: doorImage.alt,
+    caption: doorImage.caption ?? "",
+    width: doorImage.width,
+    height: doorImage.height,
+  },
+  {
+    id: "wainscot-detail",
+    title: "Beadboard Wainscoting",
+    category: "baseboards-and-trim",
+    image: wainscotImage.src,
+    alt: wainscotImage.alt,
+    caption: wainscotImage.caption ?? "",
+    width: wainscotImage.width,
+    height: wainscotImage.height,
+  },
+  {
+    id: "baseboard-arch",
+    title: "Baseboard at the Arch",
+    category: "baseboards-and-trim",
+    image: trimImage.src,
+    alt: trimImage.alt,
+    caption: trimImage.caption ?? "",
+    width: trimImage.width,
+    height: trimImage.height,
+  },
+  {
+    id: "window-casing",
+    title: "Window Casing and Sill",
+    category: "window-finishes",
+    image: windowImage.src,
+    alt: windowImage.alt,
+    caption: windowImage.caption ?? "",
+    width: windowImage.width,
+    height: windowImage.height,
+  },
+  {
+    id: "kitchen-island",
+    title: "Paneled Kitchen Island",
+    category: "custom-islands",
+    image: islandImage.src,
+    alt: islandImage.alt,
+    caption: islandImage.caption ?? "",
+    width: islandImage.width,
+    height: islandImage.height,
   },
 ];
 
@@ -202,9 +411,18 @@ export function publishedProjects() {
 
 export function featuredProjects() {
   const published = publishedProjects();
-  const crown = published.filter((project) => project.category === "crown-molding");
-  const rest = published.filter((project) => project.category !== "crown-molding");
-  return [...crown, ...rest].slice(0, 6);
+  const order = [
+    "crown-tray-room",
+    "crown-tray-corner",
+    "fireplace-after",
+    "porch-ceiling",
+    "media-wall",
+    "window-casing",
+  ];
+  return order.flatMap((id) => {
+    const project = published.find((item) => item.id === id);
+    return project ? [project] : [];
+  });
 }
 
 export function categoryLabel(id: ProjectCategory) {
@@ -292,7 +510,7 @@ export const services: ServiceContent[] = [
     navLabel: "Baseboards & Trim",
     linkLabel: "Baseboard and trim installation",
     icon: "bounding-box",
-    cardImage: trimImage,
+    cardImage: wainscotImage,
     homeCard:
       "Baseboards, door and window casing, and trim that give each room a consistent finish.",
     h1: "Baseboard & Trim Installation",
@@ -366,7 +584,8 @@ export const services: ServiceContent[] = [
       "Photos of the ceiling",
       "Tongue-and-groove or shiplap, if you already know which one",
     ],
-    images: () => [],
+    cardImage: ceilingImage,
+    images: () => site.media.ceilings,
   },
   {
     id: "wood-beams-and-fireplaces",
@@ -392,7 +611,8 @@ export const services: ServiceContent[] = [
       "Photos of the fireplace wall, for a fireplace",
       "A visual reference, if you have one",
     ],
-    images: () => [],
+    cardImage: fireplaceAfterImage,
+    images: () => site.media.fireplaces,
   },
   {
     id: "window-finishes",
@@ -418,7 +638,8 @@ export const services: ServiceContent[] = [
       "Whether you want sills, valances, or both",
       "A style reference, if you have one",
     ],
-    images: () => [],
+    cardImage: windowImage,
+    images: () => site.media.windows,
   },
   {
     id: "painting",

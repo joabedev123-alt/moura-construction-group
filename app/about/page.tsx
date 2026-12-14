@@ -35,6 +35,14 @@ export default function AboutPage() {
                 View projects
                 <Icon name="arrow-right" />
               </Link>
+              <a
+                className="btn btn-primary"
+                href={site.media.portfolioCatalog}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Portfolio catalog
+              </a>
             </p>
             <CtaPair tone="on-light" />
           </div>

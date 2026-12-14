@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { motionClass } from "@/components/image-motion";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/seo";
 import { serviceById, services } from "@/lib/site";
@@ -40,19 +39,17 @@ export default function ServicesPage() {
 
       <section className="section section-light">
         <div className="wrap">
-          <article className="feature-service feature-service-photo">
-            {crown.cardImage ? (
-              <div className={`feature-photo-frame motion-stage ${motionClass(crown.cardImage.src)}`}>
-                <Image
-                  className="feature-photo"
-                  src={crown.cardImage.src}
-                  alt={crown.cardImage.alt}
-                  width={crown.cardImage.width}
-                  height={crown.cardImage.height}
-                  sizes="(min-width: 768px) 46vw, 100vw"
-                />
-              </div>
-            ) : null}
+          {crown.cardImage ? (
+            <Image
+              className="loose-photo"
+              src={crown.cardImage.src}
+              alt={crown.cardImage.alt}
+              width={crown.cardImage.width}
+              height={crown.cardImage.height}
+              sizes="(min-width: 768px) 46vw, 100vw"
+            />
+          ) : null}
+          <article className="feature-service text-feature">
             <div className="feature-copy">
               <div className="icon-box">
                 <Icon name={crown.icon} />
@@ -68,24 +65,18 @@ export default function ServicesPage() {
 
           <div className="card-grid">
             {rest.map((service) => (
-              <article
-                key={service.id}
-                className={service.cardImage ? "service-card service-card-photo" : "service-card"}
-              >
+              <div key={service.id} className="service-item">
                 {service.cardImage ? (
-                  <div
-                    className={`card-photo-frame motion-stage ${motionClass(service.cardImage.src)}`}
-                  >
-                    <Image
-                      className="card-photo"
-                      src={service.cardImage.src}
-                      alt={service.cardImage.alt}
-                      width={service.cardImage.width}
-                      height={service.cardImage.height}
-                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
-                    />
-                  </div>
+                  <Image
+                    className="loose-photo"
+                    src={service.cardImage.src}
+                    alt={service.cardImage.alt}
+                    width={service.cardImage.width}
+                    height={service.cardImage.height}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
+                  />
                 ) : null}
+                <article className="service-card">
                 <div className="icon-box">
                   <Icon name={service.icon} />
                 </div>
@@ -95,7 +86,8 @@ export default function ServicesPage() {
                   {service.linkLabel}
                   <Icon name="arrow-right" />
                 </Link>
-              </article>
+                </article>
+              </div>
             ))}
           </div>
 

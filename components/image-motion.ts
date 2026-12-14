@@ -1,9 +1,13 @@
 const motions: Record<string, string> = {
-  "/work/crown-room.jpg": "motion-zoom",
-  "/work/crown-detail.jpg": "motion-sheen",
-  "/work/interior-door.jpg": "motion-float",
-  "/work/baseboard-trim.jpg": "motion-pan",
-  "/work/accent-wall.jpg": "motion-glow",
+  "/work/crown-tray-room.jpg": "motion-zoom",
+  "/work/crown-tray-corner.jpg": "motion-sheen",
+  "/work/entry-doors.jpg": "motion-float",
+  "/work/wainscot-detail.jpg": "motion-pan",
+  "/work/baseboard-arch.jpg": "motion-sheen",
+  "/work/media-wall.jpg": "motion-glow",
+  "/work/ceiling-porch.jpg": "motion-pan",
+  "/work/fireplace-after.jpg": "motion-zoom",
+  "/work/window-trim.jpg": "motion-float",
 };
 
 export function motionClass(src: string) {

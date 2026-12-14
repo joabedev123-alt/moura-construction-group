@@ -36,6 +36,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Source files kept locally. The site uses the copies in public/work,
+# public/media, and public/catalogs. Reviews are not the company's.
+/public/Moura_Reviews.pdf
+/public/Moura_Reviews.txt
+/public/Moura_Catalog.pdf
+/public/Moura_Website/
+/public/jessy.png
+/public/WhatsApp Video 2026-12-14 at 10.02.36.mp4
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

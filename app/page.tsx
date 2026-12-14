@@ -3,8 +3,6 @@ import Link from "next/link";
 import { CornicePanel, HeroArt } from "@/components/HeroArt";
 import { CtaPair } from "@/components/CtaPair";
 import { Icon } from "@/components/Icon";
-import { motionClass } from "@/components/image-motion";
-import { MediaFrame } from "@/components/MediaFrame";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/seo";
 import {
   categoryLabel,
@@ -93,10 +91,24 @@ export default function HomePage() {
           {room || detail ? (
             <div className={room && detail ? "photo-pair" : "photo-single"}>
               {room ? (
-                <MediaFrame image={room} sizes="(min-width: 1024px) 40vw, 100vw" />
+                <Image
+                  className="loose-photo"
+                  src={room.src}
+                  alt={room.alt}
+                  width={room.width}
+                  height={room.height}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                />
               ) : null}
               {detail ? (
-                <MediaFrame image={detail} sizes="(min-width: 1024px) 24vw, 100vw" />
+                <Image
+                  className="loose-photo"
+                  src={detail.src}
+                  alt={detail.alt}
+                  width={detail.width}
+                  height={detail.height}
+                  sizes="(min-width: 1024px) 24vw, 100vw"
+                />
               ) : null}
             </div>
           ) : (
@@ -118,34 +130,29 @@ export default function HomePage() {
           </div>
           <div className="card-grid">
             {otherServices.map((service) => (
-              <article
-                key={service.id}
-                className={service.cardImage ? "service-card service-card-photo" : "service-card"}
-              >
+              <div key={service.id} className="service-item">
                 {service.cardImage ? (
-                  <div
-                    className={`card-photo-frame motion-stage ${motionClass(service.cardImage.src)}`}
-                  >
-                    <Image
-                      className="card-photo"
-                      src={service.cardImage.src}
-                      alt={service.cardImage.alt}
-                      width={service.cardImage.width}
-                      height={service.cardImage.height}
-                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
-                    />
-                  </div>
+                  <Image
+                    className="loose-photo"
+                    src={service.cardImage.src}
+                    alt={service.cardImage.alt}
+                    width={service.cardImage.width}
+                    height={service.cardImage.height}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
+                  />
                 ) : null}
-                <div className="icon-box">
-                  <Icon name={service.icon} />
-                </div>
-                <h3>{service.navLabel}</h3>
-                <p>{service.homeCard}</p>
-                <Link className="text-link" href={service.href}>
-                  {service.linkLabel}
-                  <Icon name="arrow-right" />
-                </Link>
-              </article>
+                <article className="service-card">
+                  <div className="icon-box">
+                    <Icon name={service.icon} />
+                  </div>
+                  <h3>{service.navLabel}</h3>
+                  <p>{service.homeCard}</p>
+                  <Link className="text-link" href={service.href}>
+                    {service.linkLabel}
+                    <Icon name="arrow-right" />
+                  </Link>
+                </article>
+              </div>
             ))}
           </div>
         </div>
@@ -173,6 +180,37 @@ export default function HomePage() {
         </section>
       ) : null}
 
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Recent Finish Carpentry</h2>
+            <p>
+              A short video of crown molding, custom walls, a fireplace wall, and a paneled kitchen
+              island.
+            </p>
+          </div>
+          <video
+            className="work-video"
+            controls
+            playsInline
+            preload="metadata"
+            poster="/work/crown-tray-room.jpg"
+          >
+            <source src={site.media.walkthrough} type="video/mp4" />
+          </video>
+          <p className="page-actions work-video-actions">
+            <a
+              className="btn btn-secondary"
+              href={site.media.portfolioCatalog}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Portfolio catalog
+            </a>
+          </p>
+        </div>
+      </section>
+
       <section className="section section-light">
         <div className="wrap">
           <div className="section-head">
@@ -183,15 +221,15 @@ export default function HomePage() {
               <ul className="project-grid">
                 {featured.map((project) => (
                   <li key={project.id}>
+                    <Image
+                      className="loose-photo"
+                      src={project.image}
+                      alt={project.alt}
+                      width={project.width}
+                      height={project.height}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    />
                     <article className="project-card">
-                      <Image
-                        className="project-thumb"
-                        src={project.image}
-                        alt={project.alt}
-                        width={project.width}
-                        height={project.height}
-                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                      />
                       <div className="project-copy">
                         <p className="eyebrow">{categoryLabel(project.category)}</p>
                         <h3>{project.title}</h3>

@@ -6,7 +6,7 @@ import { publishedProjects, site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Finish Carpentry Projects in Southwest Florida | Moura Construction Group",
   description:
-    "Crown molding projects by Moura Construction Group in Southwest Florida, including a full room and a closer look at the corner.",
+    "Finish carpentry by Moura Construction Group in Southwest Florida: crown molding, ceilings, fireplaces, walls, trim, windows, and a paneled kitchen island.",
   path: "/projects",
 });
 
@@ -19,8 +19,19 @@ export default function ProjectsPage() {
         <div className="wrap">
           <h1>Finish Carpentry Projects</h1>
           <p className="lede">
-            Crown molding comes first. These photographs show the molding around a room, then a
-            closer look at the corner.
+            Crown molding comes first: the molding around a room, then the corner of the tray
+            ceiling. The rest of the grid is ceilings, a fireplace wall in Sanibel before and
+            after, accent walls, trim, windows, and a kitchen island.
+          </p>
+          <p className="page-actions">
+            <a
+              className="btn btn-primary"
+              href={site.media.portfolioCatalog}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Portfolio catalog
+            </a>
           </p>
         </div>
       </section>

@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaPair } from "@/components/CtaPair";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { MediaFrame } from "@/components/MediaFrame";
+import Image from "next/image";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { services, site, type ServiceContent } from "@/lib/site";
 
@@ -43,9 +43,13 @@ export function ServiceView({ service }: { service: ServiceContent }) {
           {images.length ? (
             <div className={images.length > 1 ? "photo-pair" : "photo-single"}>
               {images.map((image) => (
-                <MediaFrame
+                <Image
                   key={image.src}
-                  image={image}
+                  className="loose-photo"
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
                   sizes={images.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "100vw"}
                 />
               ))}
