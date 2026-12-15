@@ -5,9 +5,12 @@ import { CtaPair } from "@/components/CtaPair";
 import { Icon } from "@/components/Icon";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/seo";
 import {
+  beforeAfter,
   categoryLabel,
   cities,
   featuredProjects,
+  jobClips,
+  recentWork,
   services,
   site,
   testimonials,
@@ -48,6 +51,7 @@ export default function HomePage() {
           View Our Work
         </Link>
       </div>
+      <p className="hero-note">Free estimates.</p>
     </div>
   );
 
@@ -83,8 +87,8 @@ export default function HomePage() {
             <p className="eyebrow">Featured service</p>
             <h2>Crown Molding, From Room to Room</h2>
             <p>
-              Give the transition between your walls and ceiling a finished look. Tell us which
-              rooms you’re updating and share a few photos so we can see the space.
+              Crown molding finishes the line where the wall meets the ceiling. Tell us which
+              rooms you want done, and send a few photos so we can see the space.
             </p>
             <Link className="text-link" href="/services/crown-molding">
               Explore Crown Molding
@@ -125,10 +129,9 @@ export default function HomePage() {
           <div className="section-head">
             <h2>Finish Carpentry for Your Home</h2>
             <p>
-              Crown molding stays the lead service. Around it: doors, trim, accent walls,
-              tongue-and-groove and shiplap ceilings, custom wood beams, custom fireplaces, and
-              window finishes. Remodeling projects are welcome when that finish work is part of a
-              larger update.
+              Crown molding leads the way. Around it, we install doors, trim, accent walls,
+              closets and built-ins, tongue-and-groove and shiplap ceilings, wood beams,
+              fireplaces, and window finishes.
             </p>
           </div>
           <div className="card-grid">
@@ -164,6 +167,16 @@ export default function HomePage() {
       {painting ? (
         <section className="section section-light">
           <div className="wrap">
+            {painting.cardImage ? (
+              <Image
+                className="loose-photo"
+                src={painting.cardImage.src}
+                alt={painting.cardImage.alt}
+                width={painting.cardImage.width}
+                height={painting.cardImage.height}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+              />
+            ) : null}
             <article className="feature-service paint-feature">
               <div className="icon-box">
                 <Icon name={painting.icon} />
@@ -171,8 +184,8 @@ export default function HomePage() {
               <p className="eyebrow">Available on its own</p>
               <h2>Interior &amp; Exterior Painting</h2>
               <p>
-                Walls, ceilings, doors, trim, and cabinets, inside or outside. Painting can be
-                hired by itself, with no carpentry attached.
+                Walls, ceilings, doors, trim, and cabinets, inside or out. Book the painting on
+                its own, with no carpentry attached.
               </p>
               <Link className="text-link" href={painting.href}>
                 {painting.linkLabel}
@@ -262,14 +275,102 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Completed projects</p>
+            <h2>Before &amp; After</h2>
+            <p>
+              The same rooms, before the finish work and after. These are projects we completed:
+              a fireplace wall, a kitchen island, wood beams, a slat wall, and custom walls.
+            </p>
+          </div>
+          <ul className="compare-grid">
+            {beforeAfter.map((pair) => (
+              <li key={pair.id} className="compare-pair">
+                <h3>{pair.title}</h3>
+                <div className="compare-shots">
+                  <figure className="compare-shot">
+                    <Image
+                      className="loose-photo"
+                      src={pair.before.src}
+                      alt={pair.before.alt}
+                      width={pair.before.width}
+                      height={pair.before.height}
+                      sizes="(min-width: 768px) 40vw, 100vw"
+                    />
+                    <figcaption>Before</figcaption>
+                  </figure>
+                  <figure className="compare-shot">
+                    <Image
+                      className="loose-photo"
+                      src={pair.after.src}
+                      alt={pair.after.alt}
+                      width={pair.after.width}
+                      height={pair.after.height}
+                      sizes="(min-width: 768px) 40vw, 100vw"
+                    />
+                    <figcaption>After</figcaption>
+                  </figure>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">From the job site</p>
+            <h2>Recent Finish Work</h2>
+            <p>
+              Slat walls, tongue-and-groove ceilings, and custom wall molding from projects we
+              completed. Short clips of the same kind of work are below.
+            </p>
+          </div>
+          <ul className="project-grid">
+            {recentWork.map((photo) => (
+              <li key={photo.src}>
+                <Image
+                  className="loose-photo"
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                />
+                <article className="project-card">
+                  <div className="project-copy">
+                    <h3>{photo.caption}</h3>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <ul className="clip-grid">
+            {jobClips.map((clip) => (
+              <li key={clip.id}>
+                <figure className="job-clip">
+                  <video className="job-clip-video" controls playsInline preload="metadata">
+                    <source src={clip.src} type="video/mp4" />
+                  </video>
+                  <figcaption>{clip.title}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="section section-light" aria-labelledby="reviews-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Client comments</p>
-            <h2 id="reviews-title">What Homeowners Say</h2>
+            <p className="eyebrow">From our clients</p>
+            <h2 id="reviews-title">Customer Reviews</h2>
             <p>
-              Comments from homeowners about crown molding, trim, painting, and how the work was
-              handled.
+              Homeowners, in their own words, on crown molding, trim, painting, and how the job
+              was handled.
             </p>
           </div>
           <ul className="review-grid">
@@ -308,7 +409,8 @@ export default function HomePage() {
             </p>
             <h2>Serving Southwest Florida</h2>
             <p className="lede">
-              We install finish carpentry and painting in these Southwest Florida cities.
+              We install finish carpentry and painting in these Southwest Florida cities. Send
+              your city with the photos so we can confirm the trip.
             </p>
           </div>
           <ul className="city-grid">
@@ -324,13 +426,45 @@ export default function HomePage() {
       </section>
 
       <section className="section section-light">
+        <div className="wrap remodel">
+          <p className="eyebrow">Also available</p>
+          <h2>Interior Remodeling &amp; Renovations</h2>
+          <p>
+            Complete kitchen and bathroom remodeling, and whole-home interior renovations, with
+            the same craftsmanship on every project, regardless of size.
+          </p>
+          <ul className="remodel-list">
+            <li>Complete Kitchen Remodeling</li>
+            <li>Complete Bathroom Remodeling</li>
+            <li>Whole-Home Interior Renovations</li>
+          </ul>
+          <h3>Floors, Backsplash &amp; Wallpaper</h3>
+          <p>
+            We also install wood flooring, vinyl, laminate, and tile, plus backsplashes and
+            wallpaper.
+          </p>
+          <ul className="remodel-list">
+            <li>Wood Flooring</li>
+            <li>Vinyl</li>
+            <li>Laminate</li>
+            <li>Tile</li>
+            <li>Backsplash</li>
+            <li>Wallpaper</li>
+          </ul>
+          <a className="btn btn-primary" href={site.smsHref}>
+            Discuss Your Project
+          </a>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="wrap section-head">
           <h2>Tell Us What You’re Planning</h2>
           <p>
-            Text us your city, the type of work you need, and a few photos of the space. You can
-            also call us to talk through your project.
+            Text us your city, the type of work, and a few photos of the space. Estimates are free.
+            You can also call if you would rather talk it through.
           </p>
-          <CtaPair tone="on-light" />
+          <CtaPair />
         </div>
       </section>
     </>

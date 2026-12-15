@@ -2,7 +2,8 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Logo } from "@/components/Logo";
 import { Icon } from "@/components/Icon";
-import { activeSocialLinks, cities, primaryNav, services, site } from "@/lib/site";
+import { SocialLinks } from "@/components/SocialLinks";
+import { cities, primaryNav, services, site } from "@/lib/site";
 
 async function copyrightYear() {
   "use cache";
@@ -12,7 +13,6 @@ async function copyrightYear() {
 
 export async function Footer() {
   const year = await copyrightYear();
-  const social = activeSocialLinks();
   const credit = site.agency.credit;
   const creditName = site.agency.name;
   const creditIndex = credit.indexOf(creditName);
@@ -57,34 +57,30 @@ export async function Footer() {
           <ul className="footer-contact">
             <li>{site.contactName}</li>
             <li>
-              <a href={site.telHref}>{site.phoneDisplay}</a>
+              <a href={site.telHref}>
+                <Icon name="telephone" />
+                <span>Call {site.phoneDisplay}</span>
+              </a>
             </li>
             <li>
-              <a href={site.smsHref}>Text Us</a>
+              <a href={site.smsHref}>
+                <Icon name="chat-dots" />
+                <span>Text {site.phoneDisplay}</span>
+              </a>
             </li>
             <li>
               <a className="email-link" href={site.emailHref}>
-                {site.email}
+                <Icon name="envelope" />
+                <span>{site.email}</span>
               </a>
             </li>
           </ul>
+          <SocialLinks />
           <p className="footer-area-label">Service area</p>
           <p className="footer-cities">{cities.map((city) => city.name).join(", ")}</p>
           <Link href="/service-areas">View service areas</Link>
         </div>
       </div>
-
-      {social.length ? (
-        <ul className="social-row">
-          {social.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">
-                <Icon name={item.icon} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : null}
 
       <div className="legal">
         <p>

@@ -1,11 +1,13 @@
 import { Icon } from "@/components/Icon";
+import { RequestForm } from "@/components/RequestForm";
+import { SocialLinks } from "@/components/SocialLinks";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Request a Finish Carpentry Estimate | Moura Construction Group",
   description:
-    "Request a finish carpentry estimate from Moura Construction Group. Text or call (407) 715-7206, or email mouraconstructiongroup@outlook.com.",
+    "Request a free finish carpentry estimate from Moura Construction Group. Text or call (407) 715-7206, or email mouraconstructiongroup@outlook.com.",
   path: "/contact",
 });
 
@@ -40,8 +42,7 @@ export default function ContactPage() {
         <div className="wrap">
           <h1>Request a Finish Carpentry Estimate</h1>
           <p className="lede">
-            Text, call, or email {site.contactName}. The Text Us button opens your messaging app.
-            If the computer does not have one, the phone number and email below still work.
+            Free estimates. Tap text, call, or email, or send your project details below.
           </p>
         </div>
       </section>
@@ -49,28 +50,22 @@ export default function ContactPage() {
         <div className="wrap">
           <div className="contact-grid">
             {blocks.map((block) => (
-              <article key={block.title} className="contact-card">
+              <a key={block.title} className="contact-card" href={block.href} aria-label={block.label}>
                 <div className="icon-box">
                   <Icon name={block.icon} />
                 </div>
                 <h2>{block.title}</h2>
-                <a href={block.href} aria-label={block.label}>
-                  {block.value}
-                </a>
-              </article>
+                <span>{block.value}</span>
+              </a>
             ))}
           </div>
 
-          <div className="estimate-panel panel-offset">
-            <h2>What to Include in Your Message</h2>
-            <ul className="checklist">
-              <li>The service you want, such as crown molding, painting, ceilings, beams, or another finish</li>
-              <li>Your city</li>
-              <li>The rooms, or how many doors or walls</li>
-              <li>Photos of the space</li>
-              <li>References, if you have them</li>
-            </ul>
+          <div className="contact-social">
+            <h2>Find us</h2>
+            <SocialLinks tone="on-light" />
           </div>
+
+          <RequestForm />
         </div>
       </section>
     </>

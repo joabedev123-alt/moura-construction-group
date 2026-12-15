@@ -44,6 +44,12 @@ yarn-error.log*
 /public/Moura_Website/
 /public/jessy.png
 /public/WhatsApp Video 2026-12-14 at 10.02.36.mp4
+/public/imagens/
+/public/video/*
+!/public/video/Wood Beams 01.mp4
+!/public/video/Slats02.mp4
+!/public/video/Custom wall 01.mp4
+!/public/video/forro de madeira 03.mp4
 
 # typescript
 *.tsbuildinfo

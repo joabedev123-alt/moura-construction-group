@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/seo";
-import { serviceById, services } from "@/lib/site";
+import { serviceById, services, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Finish Carpentry & Painting Services in Southwest Florida | Moura Construction Group",
   description:
-    "Crown molding, finish carpentry, tongue-and-groove and shiplap ceilings, wood beams, fireplaces, window finishes, and interior and exterior painting in Southwest Florida. Painting can be hired on its own.",
+    "Crown molding, finish carpentry, closets and built-ins, ceilings, wood beams, fireplaces, window finishes, and interior and exterior painting in Southwest Florida. Painting can be booked on its own.",
   path: "/services",
 });
 
@@ -29,10 +29,9 @@ export default function ServicesPage() {
           />
           <h1>Finish Carpentry &amp; Painting in Southwest Florida</h1>
           <p className="lede">
-            Crown molding is the specialty. The rest of the finish carpentry, including ceilings,
-            beams, fireplaces, and window finishes, sits around it. Remodeling projects are part of
-            the work when those finishes belong to a larger update. Painting can be hired on its
-            own.
+            Crown molding is the specialty. Around it: doors, trim, accent walls, closets and
+            built-ins, ceilings, beams, fireplaces, and window finishes. Painting can be booked
+            on its own.
           </p>
         </div>
       </section>
@@ -91,6 +90,16 @@ export default function ServicesPage() {
             ))}
           </div>
 
+          {painting?.cardImage ? (
+            <Image
+              className="loose-photo"
+              src={painting.cardImage.src}
+              alt={painting.cardImage.alt}
+              width={painting.cardImage.width}
+              height={painting.cardImage.height}
+              sizes="(min-width: 768px) 46vw, 100vw"
+            />
+          ) : null}
           {painting ? (
             <article className="feature-service paint-feature">
               <div className="icon-box">
@@ -105,6 +114,38 @@ export default function ServicesPage() {
               </Link>
             </article>
           ) : null}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap remodel">
+          <p className="eyebrow">Also available</p>
+          <h2>Interior Remodeling &amp; Renovations</h2>
+          <p>
+            Complete kitchen and bathroom remodeling, and whole-home interior renovations, with
+            the same craftsmanship on every project, regardless of size.
+          </p>
+          <ul className="remodel-list">
+            <li>Complete Kitchen Remodeling</li>
+            <li>Complete Bathroom Remodeling</li>
+            <li>Whole-Home Interior Renovations</li>
+          </ul>
+          <h3>Floors, Backsplash &amp; Wallpaper</h3>
+          <p>
+            We also install wood flooring, vinyl, laminate, and tile, plus backsplashes and
+            wallpaper.
+          </p>
+          <ul className="remodel-list">
+            <li>Wood Flooring</li>
+            <li>Vinyl</li>
+            <li>Laminate</li>
+            <li>Tile</li>
+            <li>Backsplash</li>
+            <li>Wallpaper</li>
+          </ul>
+          <a className="btn btn-primary" href={site.smsHref}>
+            Discuss Your Project
+          </a>
         </div>
       </section>
     </>

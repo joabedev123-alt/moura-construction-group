@@ -64,15 +64,16 @@ export function ServiceView({ service }: { service: ServiceContent }) {
           </div>
 
           <div className="estimate-panel">
-            <h2>What to send for an estimate</h2>
+            <h2>What to send for a free estimate</h2>
             <ul className="checklist">
               {service.estimate.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
             <p>
-              Text Us opens your messaging app with {site.phoneDisplay}. You can also call that
-              number or email <a href={site.emailHref}>{site.email}</a>.
+              Text <a href={site.smsHref}>{site.phoneDisplay}</a>, call{" "}
+              <a href={site.telHref}>{site.phoneDisplay}</a>, or email{" "}
+              <a href={site.emailHref}>{site.email}</a>.
             </p>
             <CtaPair tone="on-light" />
           </div>

@@ -154,6 +154,22 @@ const windowImage: MediaImage = {
   caption: "Window casing, sill, and a wood valance.",
 };
 
+const paintingImage: MediaImage = {
+  src: "/work/modern-painting.jpg",
+  alt: "Living room with freshly painted white walls, crown molding, and baseboards",
+  width: 1152,
+  height: 864,
+  caption: "Interior paint with the trim left crisp.",
+};
+
+const closetImage: MediaImage = {
+  src: "/work/modern-closet.jpg",
+  alt: "Walk-in closet with white custom built-in cabinets and shelves",
+  width: 1152,
+  height: 864,
+  caption: "A custom closet with built-in cabinets and open shelves.",
+};
+
 const islandImage: MediaImage = {
   src: "/work/modern-island.jpg",
   alt: "White paneled kitchen island with a pale stone top",
@@ -176,7 +192,7 @@ export const site = {
   emailHref: "mailto:mouraconstructiongroup@outlook.com",
   locale: "en-US",
   description:
-    "Moura Construction Group is a finish carpentry and painting company in Southwest Florida. Crown molding is the specialty. The same team also installs interior doors, baseboards, trim, accent walls, tongue-and-groove and shiplap ceilings, custom wood beams, custom fireplaces, and window finishes, and takes remodeling projects. Interior and exterior painting can be hired on its own.",
+    "Moura Construction Group installs custom finish carpentry and painting for homes across Southwest Florida. Crown molding is the specialty. We also build interior doors, baseboards, trim, accent walls, closets and built-ins, tongue-and-groove and shiplap ceilings, wood beams, fireplaces, and window finishes. Interior and exterior painting can be booked on its own. Complete kitchen and bathroom remodeling, flooring, backsplash, and wallpaper are available as well.",
   social: {
     instagram: "https://www.instagram.com/mouraconstructiongroup/",
     facebook: "",
@@ -229,6 +245,7 @@ export type ServiceId =
   | "ceilings"
   | "wood-beams-and-fireplaces"
   | "window-finishes"
+  | "custom-closets"
   | "painting";
 
 export type Project = {
@@ -277,6 +294,76 @@ export const projects: Project[] = [
     caption: crownDetailImage.caption ?? "",
     width: crownDetailImage.width,
     height: crownDetailImage.height,
+  },
+  {
+    id: "coffered-beams",
+    title: "Coffered Wood Beams",
+    category: "ceilings",
+    image: "/work/pairs/beams-after.jpg",
+    alt: "Living room ceiling after white coffered wood beams were installed",
+    caption: "Coffered wood beams over a living room that opens to the kitchen.",
+    width: 3024,
+    height: 4032,
+  },
+  {
+    id: "slat-feature-wall",
+    title: "Slat Feature Wall",
+    category: "accent-walls",
+    image: "/work/real/slat-wall.jpg",
+    alt: "Finished light wood slat wall with a chair rail",
+    caption: "A full slat wall with a chair rail.",
+    width: 4032,
+    height: 3024,
+  },
+  {
+    id: "slat-closet-wall",
+    title: "Slat Closet Wall",
+    category: "accent-walls",
+    image: "/work/pairs/slats-after.jpg",
+    alt: "Closet wall finished in light wood slats, with the doors covered",
+    caption: "Slat panels over a closet wall, with the doors finished to match.",
+    width: 3024,
+    height: 4032,
+  },
+  {
+    id: "dining-panel-wall",
+    title: "Dining Room Panels",
+    category: "accent-walls",
+    image: "/work/real/dining-panels.jpg",
+    alt: "Dining room with blue walls and white picture-frame molding",
+    caption: "Picture-frame molding around a dining room.",
+    width: 4032,
+    height: 3024,
+  },
+  {
+    id: "office-geometric-wall",
+    title: "Geometric Accent Wall",
+    category: "accent-walls",
+    image: "/work/pairs/office-after.jpg",
+    alt: "Office wall finished with a dark geometric wood pattern",
+    caption: "A geometric wood pattern on an office wall.",
+    width: 4032,
+    height: 3024,
+  },
+  {
+    id: "porch-tongue-groove",
+    title: "Tongue-and-Groove Porch Ceiling",
+    category: "ceilings",
+    image: "/work/real/porch-ceiling.jpg",
+    alt: "Entry porch with a stained tongue-and-groove wood ceiling",
+    caption: "Stained tongue-and-groove boards on an entry porch ceiling.",
+    width: 4032,
+    height: 3024,
+  },
+  {
+    id: "stair-tongue-groove",
+    title: "Tongue-and-Groove Stair Ceiling",
+    category: "ceilings",
+    image: "/work/real/stair-ceiling.jpg",
+    alt: "Stair opening finished with a stained tongue-and-groove wood ceiling",
+    caption: "Tongue-and-groove boards on a stair ceiling.",
+    width: 3024,
+    height: 4032,
   },
   {
     id: "fireplace-after",
@@ -456,7 +543,7 @@ export const services: ServiceContent[] = [
     metaTitle: "Crown Molding Installation in Southwest Florida | Moura Construction Group",
     metaDescription:
       "Crown molding installation for homes in Southwest Florida. Moura Construction Group finishes the line where the wall meets the ceiling. Text your city, rooms, and ceiling photos for an estimate.",
-    lede: "Crown molding is the trim installed where the walls meet the ceiling. It finishes that joint and gives the top of the room a continuous line. Moura Construction Group installs it in homes throughout Southwest Florida.",
+    lede: "Crown molding is the trim where the wall meets the ceiling. It closes that joint and gives the room a finished line. We install it in homes throughout Southwest Florida.",
     scopeTitle: "Where crown molding sits",
     scope: [
       "Crown molding follows the ceiling line around a room. It covers the transition between the wall and the ceiling, so the two surfaces meet in a finished profile instead of a plain joint.",
@@ -486,7 +573,7 @@ export const services: ServiceContent[] = [
     metaTitle: "Interior Door Installation in Southwest Florida | Moura Construction Group",
     metaDescription:
       "Interior door installation in Southwest Florida, with casing that meets the surrounding trim. Send the number of doors, photos of the openings, and any style references.",
-    lede: "Interior doors and their casing are part of the same finish. The casing frames the opening and should meet the baseboard and the other trim in the room so the doorway looks built in.",
+    lede: "A new interior door should look like it belongs in the room. We hang the door and fit casing that meets the baseboard and the rest of the trim.",
     scopeTitle: "Doors and the trim around them",
     scope: [
       "We install interior doors and fit the casing around the opening. The casing is what ties the door to the wall and to the trim already in the room.",
@@ -639,18 +726,46 @@ export const services: ServiceContent[] = [
     images: () => site.media.windows,
   },
   {
+    id: "custom-closets",
+    href: "/services/custom-closets",
+    navLabel: "Custom Closets & Built-ins",
+    linkLabel: "Custom closets and built-ins",
+    icon: "door-closed",
+    cardImage: closetImage,
+    homeCard: "Custom closets, shelving, and built-in cabinets made for the room they go in.",
+    h1: "Custom Closets & Built-ins",
+    metaTitle: "Custom Closets & Built-ins in Southwest Florida | Moura Construction Group",
+    metaDescription:
+      "Custom closets and built-ins in Southwest Florida, including shelving, rods, and cabinet walls. Send photos of the space and your city for an estimate.",
+    lede: "Custom closets and built-ins are made for the room they go in. That includes reach-in and walk-in closets, plus built-in cabinets and shelving finished to sit with the trim already in the house.",
+    scopeTitle: "Closets and built-in cabinetry",
+    scope: [
+      "A custom closet is built to the opening you have: shelves, hanging space, drawers, and cabinet faces, laid out for how you actually use the room.",
+      "Built-ins cover the pieces that stay with the house. Bookcases, cabinet walls, and storage in a living room, office, or bedroom.",
+      "When crown molding, baseboard, or paint is part of the same room, we plan the closet or built-in to meet that finish. Photos of the space are enough to start.",
+    ],
+    estimate: [
+      "Your city",
+      "Photos of the closet or the wall",
+      "Reach-in, walk-in, or a built-in somewhere else in the house",
+      "A style reference, if you have one",
+    ],
+    images: () => [closetImage],
+  },
+  {
     id: "painting",
     href: "/services/painting",
     navLabel: "Painting",
     linkLabel: "Interior and exterior painting",
     icon: "brush",
+    cardImage: paintingImage,
     homeCard:
       "Interior and exterior painting for walls, ceilings, doors, trim, and cabinets. Available on its own.",
     h1: "Interior & Exterior Painting",
     metaTitle: "Interior & Exterior Painting in Southwest Florida | Moura Construction Group",
     metaDescription:
-      "Interior and exterior painting in Southwest Florida for walls, ceilings, doors, trim, and cabinets. Painting can be hired on its own. Text or call for an estimate.",
-    lede: "Interior and exterior painting covers walls, ceilings, doors, trim, and cabinets. You can hire the painting by itself. It does not have to be attached to a carpentry project.",
+      "Interior and exterior painting in Southwest Florida for walls, ceilings, doors, trim, and cabinets. Book the painting on its own, or with new trim. Text or call for an estimate.",
+    lede: "We paint walls, ceilings, doors, trim, and cabinets, inside or outside. You can book the painting on its own. It does not have to come with a carpentry project.",
     scopeTitle: "What the painting covers",
     scope: [
       "Interior painting includes walls, ceilings, doors, trim, and cabinets. Exterior painting covers the outside surfaces you want refinished.",
@@ -663,8 +778,166 @@ export const services: ServiceContent[] = [
       "The surfaces: walls, ceilings, doors, trim, cabinets",
       "Photos of those surfaces",
     ],
-    images: () => [],
+    images: () => [paintingImage],
   },
+];
+
+export const requestServices = [
+  ...services.map((service) => service.navLabel),
+  "Kitchen Remodeling",
+  "Bathroom Remodeling",
+  "Whole-Home Interior Renovations",
+  "Wood Flooring",
+  "Vinyl Flooring",
+  "Laminate Flooring",
+  "Tile",
+  "Backsplash",
+  "Wallpaper",
+];
+
+export type BeforeAfter = {
+  id: string;
+  title: string;
+  before: MediaImage;
+  after: MediaImage;
+};
+
+/** Pares reais do mesmo ambiente. Sem cidade e sem nota de obra inventada. */
+export const beforeAfter: BeforeAfter[] = [
+  {
+    id: "fireplace-wall",
+    title: "Fireplace wall",
+    before: {
+      src: "/work/pairs/fireplace-before.jpg",
+      alt: "Fireplace wall with open shelves and a dark stone surround, before the new finish",
+      width: 4096,
+      height: 4096,
+    },
+    after: {
+      src: "/work/pairs/fireplace-after.jpg",
+      alt: "The same fireplace wall after shiplap, wood shelves, and a new fireplace surround",
+      width: 4095,
+      height: 4096,
+    },
+  },
+  {
+    id: "kitchen-island",
+    title: "Kitchen island",
+    before: {
+      src: "/work/pairs/island-before.jpg",
+      alt: "A plain white kitchen island before custom paneling",
+      width: 1440,
+      height: 1195,
+    },
+    after: {
+      src: "/work/pairs/island-after.jpg",
+      alt: "The same kitchen island after navy raised-panel cabinetry",
+      width: 1440,
+      height: 1197,
+    },
+  },
+  {
+    id: "wood-beams",
+    title: "Wood beams",
+    before: {
+      src: "/work/pairs/beams-before.jpg",
+      alt: "Living room with a plain tray ceiling, before the coffered wood beams",
+      width: 3024,
+      height: 4032,
+    },
+    after: {
+      src: "/work/pairs/beams-after.jpg",
+      alt: "The same living room after white coffered wood beams",
+      width: 3024,
+      height: 4032,
+    },
+  },
+  {
+    id: "slat-wall",
+    title: "Slat wall",
+    before: {
+      src: "/work/pairs/slats-before.jpg",
+      alt: "Closet wall with the doors still visible while the slat panels go up",
+      width: 3024,
+      height: 4032,
+    },
+    after: {
+      src: "/work/pairs/slats-after.jpg",
+      alt: "The same closet wall after the slat panels covered the doors",
+      width: 3024,
+      height: 4032,
+    },
+  },
+  {
+    id: "kitchen-accent",
+    title: "Custom wall",
+    before: {
+      src: "/work/pairs/accent-before.jpg",
+      alt: "Kitchen dining wall painted gray, before the panel grid",
+      width: 4032,
+      height: 3024,
+    },
+    after: {
+      src: "/work/pairs/accent-after.jpg",
+      alt: "The same kitchen wall after a board-and-batten grid",
+      width: 4032,
+      height: 3024,
+    },
+  },
+  {
+    id: "office-wall",
+    title: "Geometric wall",
+    before: {
+      src: "/work/pairs/office-before.jpg",
+      alt: "Office wall painted a plain warm gray, before the wood pattern",
+      width: 3024,
+      height: 4032,
+    },
+    after: {
+      src: "/work/pairs/office-after.jpg",
+      alt: "The same office wall after a dark geometric wood pattern",
+      width: 4032,
+      height: 3024,
+    },
+  },
+];
+
+export const recentWork: MediaImage[] = [
+  {
+    src: "/work/real/slat-wall.jpg",
+    alt: "Finished light wood slat wall with a chair rail",
+    caption: "Slat wall",
+    width: 4032,
+    height: 3024,
+  },
+  {
+    src: "/work/real/porch-ceiling.jpg",
+    alt: "Entry porch with a stained tongue-and-groove wood ceiling",
+    caption: "Tongue and groove",
+    width: 4032,
+    height: 3024,
+  },
+  {
+    src: "/work/real/stair-ceiling.jpg",
+    alt: "Stair opening finished with a stained tongue-and-groove wood ceiling",
+    caption: "Tongue and groove",
+    width: 3024,
+    height: 4032,
+  },
+  {
+    src: "/work/real/dining-panels.jpg",
+    alt: "Dining room with blue walls and white picture-frame molding",
+    caption: "Custom wall",
+    width: 4032,
+    height: 3024,
+  },
+];
+
+export const jobClips: { id: string; title: string; src: string }[] = [
+  { id: "wood-beams", title: "Wood beams", src: "/video/Wood Beams 01.mp4" },
+  { id: "slats", title: "Slat walls", src: "/video/Slats02.mp4" },
+  { id: "custom-wall", title: "Custom wall", src: "/video/Custom wall 01.mp4" },
+  { id: "tongue-groove", title: "Tongue and groove", src: "/video/forro de madeira 03.mp4" },
 ];
 
 export function serviceById(id: ServiceId) {
@@ -779,15 +1052,6 @@ export const testimonials: Testimonial[] = [
       "The Guys were great, very professional, very neat and the finished trim work was beautiful.",
   },
   {
-    id: "william-l",
-    name: "William L.",
-    service: "Trim and finish work",
-    date: "Mar 8, 2021",
-    stars: 5,
-    quote:
-      "These guys are fantastic. I called them at 9AM on a Friday morning and they came to my home the same day at 5:30PM to provide an estimate. There price was reasonable, and I asked them when they could start - they started the same day and finished everything in two hours! I’ve made quite a few renovations to my home and I’m becoming more and more familiar with contractors and their availability and how quickly they complete the work - the Crown Doctor provided unbelievable service and responsiveness. It’s incredibly rare. They’re great and their prices are fair. I will definitely use them for all my trim and finish work. I cannot recommend them enough.",
-  },
-  {
     id: "eileen-l",
     name: "Eileen L.",
     service: "Beadboard and painting",
@@ -795,15 +1059,6 @@ export const testimonials: Testimonial[] = [
     stars: 5,
     quote:
       "I had a simple project to come in and add some bead board and trim with hooks in my bathroom. It came out exactly the way I planned. They were on-time professional very efficient even with working in such a small space. They also painted it and finished everything off. You can tell that they are very meticulous at what they do. Going to hire them for another project to put Crown molding and Wainscoting throughout my condo when I don’t have renters there. Thanks again!!",
-  },
-  {
-    id: "dina-s",
-    name: "Dina S.",
-    service: "Design collaboration",
-    date: "May 5, 2021",
-    stars: 5,
-    quote:
-      "The Crown Doctors were amazing! They are proven to provide excellent work quality. They are very responsive and very accommodating to our needs. Both Eberton and Victor are open to creative collaboration in order to satisfy our wants in our new home. Because of their proven high quality of work, the neighborhood hired them as well to have the same stuff done to their homes. They are punctual and professional as well. We will definitely hire them over and over again.",
   },
   {
     id: "eric-e",
@@ -837,15 +1092,6 @@ export const testimonials: Testimonial[] = [
     date: "Sep 25, 2021",
     stars: 5,
     quote: "Very good. Highly recommend. Will definitely call on them again.",
-  },
-  {
-    id: "ramona-p",
-    name: "Ramona P.",
-    service: "Responsiveness",
-    date: "Oct 6, 2021",
-    stars: 5,
-    quote:
-      "Crown Dr responded promptly, scheduled a quote right away, and did a fantastic job at a great price. Would absolutely recommend them!",
   },
   {
     id: "john-a",

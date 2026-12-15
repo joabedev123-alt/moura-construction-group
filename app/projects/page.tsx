@@ -19,9 +19,8 @@ export default function ProjectsPage() {
         <div className="wrap">
           <h1>Finish Carpentry Projects</h1>
           <p className="lede">
-            Crown molding comes first: the molding around a room, then the corner of the tray
-            ceiling. The rest of the grid is ceilings, a fireplace, accent walls, trim, windows,
-            and a kitchen island.
+            Crown molding still leads. Recent photographs cover wood beams, slat walls, custom
+            walls, and tongue-and-groove ceilings from jobs we completed.
           </p>
           <p className="page-actions">
             <a
