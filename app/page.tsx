@@ -409,9 +409,36 @@ export default function HomePage() {
             </p>
             <h2>Serving Southwest Florida</h2>
             <p className="lede">
-              We install finish carpentry and painting in these Southwest Florida cities. Send
-              your city with the photos so we can confirm the trip.
+              We provide professional finish carpentry and painting services throughout
+              Southwest Florida. Contact us today with your location and project details for a
+              free estimate.
             </p>
+          </div>
+          <div className="owner-feature">
+            <figure className="owner-photo">
+              <Image
+                src="/owner/owner-working.jpeg"
+                alt="Moura Construction Group owner cutting trim with a circular saw on site"
+                width={1152}
+                height={1536}
+                sizes="(max-width: 767px) 100vw, 40vw"
+              />
+            </figure>
+            <figure className="owner-video">
+              <video
+                className="owner-video-player"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/owner/owner-working.jpeg"
+              >
+                <source src="/owner/owner-working.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                <strong>Meet the owner.</strong> Every project is measured, cut and installed
+                hands-on by the owner of Moura Construction Group.
+              </figcaption>
+            </figure>
           </div>
           <ul className="city-grid">
             {cities.map((city) => (

@@ -1010,6 +1010,66 @@ a.contact-card span {
   letter-spacing: 0.02em;
 }
 
+.owner-feature {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+.owner-feature figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  background: #111;
+}
+
+.owner-photo img,
+.owner-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.owner-photo img {
+  aspect-ratio: 3 / 4;
+}
+
+.owner-video-player {
+  aspect-ratio: 3 / 4;
+  background: #000;
+}
+
+.owner-video figcaption {
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  background: var(--paper, #fff);
+  color: inherit;
+}
+
+@media (min-width: 768px) {
+  .owner-feature {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 36px;
+    margin-bottom: 20px;
+  }
+
+  .owner-video {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .owner-video-player {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
 .area-list article {
   padding-block: 28px;
   border-top: 1px solid var(--line-dark);
@@ -2529,4 +2589,79 @@ a.contact-card span {
 ::selection {
   background: var(--orange);
   color: var(--ink);
+}
+
+/* Mobile polish: touch targets, small-screen overflow */
+.contact-grid > *,
+.contact-card,
+.contact-card h2,
+.contact-card span {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.contact-card h2,
+.contact-card span {
+  overflow-wrap: anywhere;
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.footer-contact a,
+.footer-grid a,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 479px) {
+  .contact-card {
+    padding: 24px 16px;
+  }
+
+  .contact-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .owner-feature figure {
+    border-radius: 8px;
+  }
+
+  video {
+    max-width: 100%;
+  }
+}
+
+@media (hover: none) {
+  .service-card:hover,
+  .contact-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.request-form,
+.request-form p,
+.request-form .form-grid,
+.request-form .field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.request-form a,
+.request-form p {
+  overflow-wrap: anywhere;
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-width: 0;
+  max-width: 100%;
 }
